@@ -7,54 +7,77 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Seisan" />
-  <meta name="theme-color" content="#ffffff" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" />
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
   <link rel="apple-touch-icon" href="data:image/png;base64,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" />
   <link rel="icon" type="image/png" href="data:image/png;base64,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" />
   <title>Seisan</title>
   <style>
-    /* ── デジタル庁デザインシステム（DADS）のデザイントークン ──
-       値は digital-go-jp/design-system-example-components-html の global.css に合わせている */
+    /* ── Tokens（iOS のシステムカラーに合わせる） ── */
     :root {
       color-scheme: light;
-      --white: #ffffff;
-      --black: #000000;
-      --gray-50: #f2f2f2;
-      --gray-100: #e6e6e6;
-      --gray-200: #cccccc;
-      --gray-300: #b3b3b3;
-      --gray-420: #949494;
-      --gray-536: #767676;
-      --gray-600: #666666;
-      --gray-800: #333333;
-      --gray-900: #1a1a1a;
-      --key-50: #e8f1fe;
-      --key-100: #d9e6ff;
-      --key-200: #c5d7fb;
-      --key-300: #9db7f9;
-      --key-900: #0017c1;
-      --key-1000: #00118f;
-      --key-1200: #000060;
-      --error-1: #ec0000;
-      --error-2: #ce0000;
-      --success-1: #259d63;
-      --focus-yellow: #ffd43d;
-      --overlay: rgba(0, 0, 0, .6);
-      --elevation-2: 0 2px 12px 2px rgba(0, 0, 0, .1), 0 1px 6px 0 rgba(0, 0, 0, .3);
-      --elevation-3: 0 4px 16px 3px rgba(0, 0, 0, .1), 0 1px 6px 0 rgba(0, 0, 0, .3);
-      /* 人とカテゴリの色（DADS のプリミティブカラー） */
-      --me: #0017c1;        /* blue-900 */
-      --her: #e25100;       /* orange-700 */
-      --c-green: #197a4b;   /* green-800 */
-      --c-orange: #b78f00;  /* yellow-700 */
-      --c-red: #ec0000;     /* red-800 */
-      --c-purple: #6f23d0;  /* purple-700 */
-      --c-teal: #008299;    /* cyan-800 */
-      --c-gray: #767676;    /* solid-gray-536 */
-      --font: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+      --bg: #F2F2F7;
+      --surface: #FFFFFF;
+      --sheet-bg: #F2F2F7;
+      --sheet-surface: #FFFFFF;
+      --label: #000000;
+      --label2: rgba(60, 60, 67, .62);
+      --label3: rgba(60, 60, 67, .32);
+      --sep: rgba(60, 60, 67, .16);
+      --fill: rgba(118, 118, 128, .12);
+      --fill2: rgba(118, 118, 128, .20);
+      --thumb: #FFFFFF;
+      --glass: rgba(255, 255, 255, .78);
+      --glass-line: rgba(0, 0, 0, .06);
+      --bar-bg: rgba(242, 242, 247, .82);
+      --accent: #1C1C1E;
+      --on-accent: #FFFFFF;
+      --me: #1C1C1E;
+      --her: #8E8E93;
+      --red: #FF3B30;
+      --green: #34C759;
+      /* カテゴリ色（グラフでも使う。明・暗それぞれ検証済みの組） */
+      --c-green: #34C759;
+      --c-orange: #FF9500;
+      --c-red: #FF3B30;
+      --c-purple: #AF52DE;
+      --c-teal: #30B0C7;
+      --c-gray: #8E8E93;
+      --radius: 12px;
+      --num: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Hiragino Sans", sans-serif;
       --ease: cubic-bezier(.32, .72, 0, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #000000;
+        --surface: #1C1C1E;
+        --sheet-bg: #1C1C1E;
+        --sheet-surface: #2C2C2E;
+        --label: #FFFFFF;
+        --label2: rgba(235, 235, 245, .62);
+        --label3: rgba(235, 235, 245, .32);
+        --sep: rgba(84, 84, 88, .6);
+        --fill: rgba(118, 118, 128, .24);
+        --fill2: rgba(118, 118, 128, .36);
+        --thumb: #636366;
+        --glass: rgba(44, 44, 46, .78);
+        --glass-line: rgba(255, 255, 255, .1);
+        --bar-bg: rgba(0, 0, 0, .72);
+        --accent: #FFFFFF;
+        --on-accent: #000000;
+        --me: #FFFFFF;
+        --her: #8E8E93;
+        --red: #FF453A;
+        --green: #30D158;
+        --c-green: #2A7E3A;
+        --c-orange: #D58549;
+        --c-red: #E8191E;
+        --c-purple: #8C50A7;
+        --c-teal: #14B0C4;
+        --c-gray: #8E8E93;
+      }
     }
 
     * {
@@ -66,15 +89,15 @@
 
     html {
       -webkit-text-size-adjust: 100%;
-      font-family: var(--font);
     }
 
     body {
-      background: var(--white);
-      color: var(--gray-800);
-      font-size: 1rem;
-      line-height: 1.7;
-      letter-spacing: .02em;
+      background: var(--bg);
+      color: var(--label);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      font-size: 17px;
+      line-height: 1.3;
+      -webkit-font-smoothing: antialiased;
     }
 
     body.locked {
@@ -84,7 +107,6 @@
     button,
     input {
       font: inherit;
-      letter-spacing: inherit;
       color: inherit;
     }
 
@@ -97,12 +119,10 @@
       touch-action: manipulation;
     }
 
-    /* フォーカスは黒の枠＋黄色のリング（DADS 共通） */
-    :focus-visible {
-      outline: 4px solid var(--black);
+    button:focus-visible,
+    [role=button]:focus-visible {
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
-      border-radius: 4px;
-      box-shadow: 0 0 0 2px var(--focus-yellow);
     }
 
     .ico {
@@ -115,6 +135,7 @@
     }
 
     .num {
+      font-family: var(--num);
       font-variant-numeric: tabular-nums;
     }
 
@@ -123,91 +144,94 @@
       margin: 0 auto;
       min-height: 100vh;
       min-height: 100dvh;
-      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      padding-bottom: calc(118px + env(safe-area-inset-bottom));
     }
 
-    /* ── ヘッダー（月の切り替え） ── */
+    /* ── ナビゲーション（月の切り替え） ── */
     .nav {
       position: sticky;
       top: 0;
       z-index: 10;
-      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
-      background: var(--white);
-      border-bottom: 1px solid var(--gray-420);
+      padding: calc(10px + env(safe-area-inset-top)) 20px 10px;
+      background: var(--bar-bg);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: .5px solid transparent;
+      transition: border-color .2s;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 12px;
     }
 
+    .nav.scrolled {
+      border-bottom-color: var(--sep);
+    }
+
     .nav-year {
-      font-size: .875rem;
-      line-height: 1.5;
-      color: var(--gray-600);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--label2);
     }
 
     .nav-month {
-      font-size: 1.75rem;
+      font-size: 34px;
       font-weight: 700;
-      line-height: 1.3;
-      color: var(--gray-900);
+      letter-spacing: -.4px;
+      line-height: 1.12;
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
       gap: 8px;
+      padding-bottom: 3px;
     }
 
-    /* テキストボタン */
-    .pill-btn,
-    .text-btn {
-      min-height: 44px;
-      padding: 0 12px;
-      border-radius: 8px;
-      color: var(--key-900);
-      font-weight: 700;
-      line-height: 1;
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 3px;
+    .pill-btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      background: var(--fill);
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 600;
+      transition: opacity .15s;
     }
 
-    .pill-btn:active,
-    .text-btn:active {
-      background: var(--key-100);
-      color: var(--key-1200);
+    .pill-btn:active {
+      opacity: .5;
     }
 
-    /* アウトラインボタン（前の月・次の月） */
     .stepper {
       display: flex;
-      gap: 8px;
+      background: var(--fill);
+      border-radius: 9px;
     }
 
     .stepper button {
-      width: 44px;
-      height: 44px;
-      border: 1px solid currentcolor;
-      border-radius: 8px;
-      background: var(--white);
-      color: var(--key-900);
+      width: 42px;
+      height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
+      color: var(--accent);
+      transition: opacity .15s;
     }
 
     .stepper button:active {
-      background: var(--key-300);
-      color: var(--key-1200);
+      opacity: .4;
+    }
+
+    .stepper button+button {
+      border-left: .5px solid var(--sep);
     }
 
     /* ── カードと見出し ── */
     .card {
-      background: var(--white);
-      border: 1px solid var(--gray-420);
-      border-radius: 8px;
-      margin: 16px 16px 0;
+      background: var(--surface);
+      border-radius: var(--radius);
+      margin: 12px 16px 0;
       overflow: hidden;
     }
 
@@ -215,87 +239,81 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
-      padding: 32px 16px 0;
+      padding: 28px 20px 0;
     }
 
     .section-head h2 {
-      font-size: 1.25rem;
+      font-size: 22px;
       font-weight: 700;
-      line-height: 1.5;
-      color: var(--gray-900);
+      letter-spacing: -.2px;
     }
 
     .section-head span {
-      font-size: .875rem;
-      color: var(--gray-600);
-    }
-
-    .section-head+.card {
-      margin-top: 8px;
+      font-size: 15px;
+      color: var(--label2);
     }
 
     .group-head {
       display: flex;
       justify-content: space-between;
-      padding: 16px 16px 0;
-      font-size: .875rem;
-      font-weight: 700;
-      line-height: 1.5;
+      padding: 18px 32px 0;
+      font-size: 13px;
+      color: var(--label2);
     }
 
     .group-head+.card {
-      margin-top: 8px;
+      margin-top: 7px;
     }
 
     /* ── 精算カード ── */
     .hero {
-      padding: 16px;
+      padding: 20px;
     }
 
     .caption {
-      font-size: .875rem;
-      font-weight: 700;
-      line-height: 1.5;
-      color: var(--gray-800);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--label2);
     }
 
     .hero-amount {
-      font-size: 2.25rem;
+      font-family: var(--num);
+      font-size: 46px;
       font-weight: 700;
-      line-height: 1.4;
-      color: var(--gray-900);
-      font-variant-numeric: tabular-nums;
+      letter-spacing: -.5px;
+      line-height: 1.15;
+      margin-top: 2px;
     }
 
     .flow {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-top: 4px;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 15px;
+      color: var(--label2);
     }
 
     .flow .ico {
-      color: var(--gray-800);
+      color: var(--label3);
     }
 
-    /* チップラベル（outlined） */
     .who {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      min-height: 32px;
-      padding: 3px 8px;
-      border: 1px solid var(--gray-800);
-      border-radius: 8px;
-      background: var(--white);
-      color: var(--gray-900);
-      line-height: 1;
+      height: 28px;
+      padding: 0 11px 0 9px;
+      border-radius: 7px;
+      background: var(--fill);
+      color: var(--label);
+      font-size: 14px;
+      font-weight: 600;
     }
 
     .dot {
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       flex-shrink: 0;
     }
@@ -311,8 +329,8 @@
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      background: var(--success-1);
-      color: var(--white);
+      background: var(--green);
+      color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -320,51 +338,55 @@
 
     .hero-clear b {
       display: block;
-      font-size: 1.25rem;
-      line-height: 1.5;
-      color: var(--gray-900);
+      font-size: 22px;
+      font-weight: 700;
     }
 
     .hero-clear small {
-      font-size: .875rem;
-      color: var(--gray-600);
+      font-size: 14px;
+      color: var(--label2);
     }
 
     .hr {
-      height: 0;
-      border-top: 1px solid var(--gray-420);
-      margin: 16px 0 12px;
+      height: .5px;
+      background: var(--sep);
+      margin: 18px 0 14px;
     }
 
     .paid-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      font-size: 15px;
+      color: var(--label2);
     }
 
     .paid-head b {
-      font-size: 1.0625rem;
-      color: var(--gray-900);
-      font-variant-numeric: tabular-nums;
+      font-family: var(--num);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--label);
     }
 
     .splitbar {
       display: flex;
       gap: 2px;
-      height: 12px;
-      margin: 8px 0;
+      height: 8px;
+      margin: 10px 0 10px;
     }
 
     .splitbar i {
       display: block;
       height: 100%;
+      border-radius: 4px;
       min-width: 4px;
     }
 
     .legend {
       display: flex;
       justify-content: space-between;
-      font-size: .875rem;
+      font-size: 14px;
+      color: var(--label2);
     }
 
     .legend span {
@@ -374,46 +396,45 @@
     }
 
     .legend b {
-      color: var(--gray-900);
-      font-variant-numeric: tabular-nums;
+      font-family: var(--num);
+      font-weight: 600;
+      color: var(--label);
     }
 
     /* ── リストの行 ── */
     .row {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 12px;
-      min-height: 64px;
+      min-height: 62px;
       padding: 10px 16px;
     }
 
-    .row+.row {
-      border-top: 1px solid var(--gray-200);
+    .row+.row::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 64px;
+      right: 0;
+      height: .5px;
+      background: var(--sep);
     }
 
     .row[role=button] {
       cursor: pointer;
+      transition: background-color .15s;
     }
 
     .row[role=button]:active {
-      background: var(--key-50);
-    }
-
-    @media (hover: hover) {
-      .row[role=button]:hover {
-        background: var(--gray-50);
-      }
-    }
-
-    .row[role=button]:focus-visible {
-      outline-offset: -4px;
+      background: var(--fill);
     }
 
     .cat-ico {
       width: 36px;
       height: 36px;
       border-radius: 8px;
-      color: var(--white);
+      color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -426,8 +447,8 @@
     }
 
     .row-title {
-      line-height: 1.5;
-      color: var(--gray-900);
+      font-size: 16px;
+      font-weight: 500;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -436,122 +457,113 @@
     .row-sub {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: .875rem;
-      line-height: 1.5;
-      color: var(--gray-600);
+      gap: 5px;
+      margin-top: 2px;
+      font-size: 13px;
+      color: var(--label2);
       white-space: nowrap;
     }
 
     .row-sub .dot {
-      width: 8px;
-      height: 8px;
+      width: 6px;
+      height: 6px;
     }
 
     .row-right {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 4px;
+      gap: 3px;
       flex-shrink: 0;
     }
 
     .row-amount {
-      font-size: 1.0625rem;
-      font-weight: 700;
-      line-height: 1.5;
-      color: var(--gray-900);
+      font-family: var(--num);
+      font-size: 17px;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
 
     .row-pct {
-      font-size: .875rem;
-      line-height: 1.2;
-      color: var(--gray-600);
+      font-size: 13px;
+      color: var(--label2);
       font-variant-numeric: tabular-nums;
     }
 
-    /* 負担の切り替え（アウトラインボタン xs） */
     .split-pill {
-      position: relative;
-      min-height: 28px;
-      padding: 2px 8px;
-      border: 1px solid currentcolor;
-      border-radius: 4px;
-      background: var(--white);
-      color: var(--key-900);
-      font-size: .875rem;
-      font-weight: 700;
-      line-height: 1;
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 6px;
+      background: var(--fill);
+      color: var(--label2);
+      font-size: 12px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-    }
-
-    .split-pill::after {
-      content: "";
-      position: absolute;
-      inset: -8px -4px;
+      transition: transform .15s;
     }
 
     .split-pill:active {
-      background: var(--key-300);
-      color: var(--key-1200);
+      transform: scale(.92);
     }
 
     .split-pill .dot {
-      width: 8px;
-      height: 8px;
+      width: 6px;
+      height: 6px;
     }
 
     .empty {
-      padding: 32px 24px;
+      padding: 36px 24px;
       text-align: center;
-      color: var(--gray-600);
+      color: var(--label2);
+      font-size: 15px;
       text-wrap: balance;
     }
 
     .empty .ico {
-      color: var(--gray-536);
-      margin-bottom: 8px;
+      color: var(--label3);
+      margin-bottom: 10px;
     }
 
     .empty b {
       display: block;
-      color: var(--gray-900);
-      font-size: 1.0625rem;
+      color: var(--label);
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 4px;
     }
 
     /* ── 分析 ── */
     .chart-card {
-      padding: 16px 16px 12px;
+      padding: 20px 20px 14px;
     }
 
     .big {
-      font-size: 2rem;
+      font-family: var(--num);
+      font-size: 32px;
       font-weight: 700;
-      line-height: 1.5;
-      color: var(--gray-900);
-      font-variant-numeric: tabular-nums;
+      letter-spacing: -.3px;
+      line-height: 1.2;
     }
 
     .sub {
-      font-size: .875rem;
-      line-height: 1.5;
-      color: var(--gray-600);
+      font-size: 13px;
+      color: var(--label2);
+      margin-top: 2px;
     }
 
     .chart {
       position: relative;
       height: 132px;
-      margin-top: 20px;
-      border-bottom: 1px solid var(--gray-800);
+      margin-top: 18px;
+      border-bottom: 1px solid var(--sep);
     }
 
     .chart-cols,
     .chart-x {
       display: flex;
-      padding-right: 40px;
+      padding-right: 34px;
     }
 
     .chart-cols {
@@ -570,17 +582,19 @@
       width: 24px;
       min-height: 3px;
       border-radius: 4px 4px 0 0;
-      background: var(--key-300);
+      background: var(--accent);
+      opacity: .28;
+      transition: opacity .2s;
       transform-origin: bottom;
       animation: grow .5s var(--ease) both;
     }
 
     .chart-col.on .chart-bar {
-      background: var(--key-900);
+      opacity: 1;
     }
 
     .chart-col.zero .chart-bar {
-      background: var(--gray-300);
+      background: var(--label3);
     }
 
     @keyframes grow {
@@ -593,34 +607,33 @@
       position: absolute;
       left: 0;
       right: 0;
-      border-top: 1.5px dashed var(--gray-600);
+      border-top: 1.5px dashed var(--label2);
       pointer-events: none;
     }
 
     .avg-line span {
       position: absolute;
       right: 0;
-      top: -11px;
-      width: 36px;
+      top: -8px;
+      width: 30px;
       text-align: right;
-      font-size: .875rem;
-      line-height: 20px;
-      color: var(--gray-800);
-      background: var(--white);
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 600;
+      color: var(--label2);
+      background: var(--surface);
     }
 
     .chart-x span {
       flex: 1;
       text-align: center;
-      padding-top: 4px;
-      font-size: .875rem;
-      line-height: 1.5;
-      color: var(--gray-600);
-      white-space: nowrap;
+      padding-top: 7px;
+      font-size: 12px;
+      color: var(--label2);
     }
 
     .chart-x span.on {
-      color: var(--gray-900);
+      color: var(--label);
       font-weight: 700;
     }
 
@@ -628,18 +641,19 @@
       display: flex;
       gap: 2px;
       height: 12px;
-      margin: 16px 16px 4px;
+      margin: 18px 16px 6px;
     }
 
     .stack i {
       display: block;
       height: 100%;
       min-width: 4px;
+      border-radius: 4px;
     }
 
     /* ── 目標 ── */
     .goal-card {
-      padding: 24px 16px 16px;
+      padding: 24px 20px 20px;
       text-align: center;
     }
 
@@ -656,17 +670,16 @@
     }
 
     .ring-track {
-      stroke: var(--gray-100);
+      stroke: var(--fill);
     }
 
     .ring-value {
-      stroke: var(--key-900);
-      stroke-linecap: butt;
+      stroke: var(--accent);
       transition: stroke-dashoffset .6s var(--ease);
     }
 
     .ring.over .ring-value {
-      stroke: var(--error-1);
+      stroke: var(--red);
     }
 
     .ring-center {
@@ -679,21 +692,21 @@
     }
 
     .ring-center .big {
-      font-size: 1.75rem;
+      font-size: 30px;
     }
 
     .ring.over .state {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      color: var(--error-1);
+      color: var(--red);
     }
 
     .duo {
       display: flex;
       margin-top: 20px;
       padding-top: 16px;
-      border-top: 1px solid var(--gray-420);
+      border-top: .5px solid var(--sep);
     }
 
     .duo>div {
@@ -701,69 +714,60 @@
     }
 
     .duo>div+div {
-      border-left: 1px solid var(--gray-420);
+      border-left: .5px solid var(--sep);
     }
 
     .duo b {
       display: block;
-      font-size: 1.25rem;
-      line-height: 1.5;
-      color: var(--gray-900);
-      font-variant-numeric: tabular-nums;
+      font-family: var(--num);
+      font-size: 20px;
+      font-weight: 600;
+      margin-top: 2px;
     }
 
     .hint {
-      margin-top: 12px;
-      font-size: .875rem;
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--label2);
     }
 
     .hint b {
-      color: var(--gray-900);
+      color: var(--label);
+      font-family: var(--num);
+      font-weight: 600;
     }
 
-    /* ボタン（lg）: 塗り / アウトライン */
     .btn {
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
-      min-height: 56px;
-      border-radius: 8px;
-      font-weight: 700;
-      line-height: 1;
+      height: 50px;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 600;
+      transition: opacity .15s;
+    }
+
+    .btn:active {
+      opacity: .6;
     }
 
     .btn.primary {
-      border: 4px double transparent;
-      background: var(--key-900);
-      color: var(--white);
-    }
-
-    .btn.primary:active {
-      background: var(--key-1200);
-      text-decoration: underline;
+      background: var(--accent);
+      color: var(--on-accent);
     }
 
     .btn.tinted {
-      border: 1px solid currentcolor;
-      background: var(--white);
-      color: var(--key-900);
-    }
-
-    .btn.tinted:active {
-      background: var(--key-300);
-      color: var(--key-1200);
-    }
-
-    .goal-card .empty {
-      padding: 32px 0;
+      background: var(--fill);
+      color: var(--accent);
     }
 
     .goal-card .btn {
-      margin-top: 16px;
+      margin-top: 18px;
     }
 
-    /* ── 下部のメニュー ── */
+    /* ── タブバー（フローティング） ── */
     .dock {
       position: fixed;
       left: 50%;
@@ -771,85 +775,75 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      z-index: 20;
-      background: var(--white);
-      border-top: 1px solid var(--gray-420);
-      padding-bottom: env(safe-area-inset-bottom);
+      padding: 0 16px max(14px, env(safe-area-inset-bottom));
       display: flex;
-      align-items: center;
+      gap: 10px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .dock>* {
+      pointer-events: auto;
+    }
+
+    .glass {
+      background: var(--glass);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      backdrop-filter: saturate(180%) blur(24px);
+      border: .5px solid var(--glass-line);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, .12), 0 1px 3px rgba(0, 0, 0, .06);
     }
 
     .tabs {
       flex: 1;
       display: flex;
+      height: 62px;
+      padding: 4px;
+      border-radius: 16px;
     }
 
     .tab {
-      position: relative;
       flex: 1;
-      min-height: 64px;
+      border-radius: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 2px;
-      font-size: .875rem;
-      line-height: 1.2;
-      color: var(--gray-800);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--label2);
+      transition: background-color .2s, color .2s;
     }
 
     .tab.on {
-      color: var(--key-900);
-      font-weight: 700;
+      background: var(--fill);
+      color: var(--accent);
     }
 
-    .tab.on::before {
-      content: "";
-      position: absolute;
-      top: -1px;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: var(--key-900);
-    }
-
-    .tab:active {
-      background: var(--key-50);
-    }
-
-    .tab:focus-visible {
-      outline-offset: -4px;
-    }
-
-    /* 追加ボタン（塗り md） */
     .fab {
-      flex-shrink: 0;
-      margin: 0 12px 0 8px;
-      min-width: 96px;
-      min-height: 48px;
-      padding: 8px 12px;
-      border: 4px double transparent;
-      border-radius: 8px;
-      background: var(--key-900);
-      color: var(--white);
-      font-weight: 700;
-      line-height: 1;
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: var(--accent);
+      color: var(--on-accent);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .28), 0 1px 3px rgba(0, 0, 0, .1);
+      transition: transform .2s var(--ease);
     }
 
     .fab:active {
-      background: var(--key-1200);
-      text-decoration: underline;
+      transform: scale(.92);
     }
 
-    /* ── シート（モーダルダイアログ） ── */
+    /* ── シート ── */
     .backdrop {
       position: fixed;
       inset: 0;
-      background: var(--overlay);
+      background: rgba(0, 0, 0, .4);
       opacity: 0;
       transition: opacity .3s;
       z-index: 50;
@@ -865,18 +859,16 @@
       bottom: 0;
       width: 100%;
       max-width: 480px;
-      max-height: calc(100vh - 24px - env(safe-area-inset-top));
-      max-height: calc(100dvh - 24px - env(safe-area-inset-top));
+      max-height: calc(100vh - 28px - env(safe-area-inset-top));
+      max-height: calc(100dvh - 28px - env(safe-area-inset-top));
       display: flex;
       flex-direction: column;
-      background: var(--white);
-      border: 1px solid var(--black);
-      border-bottom: 0;
-      border-radius: 8px 8px 0 0;
-      box-shadow: var(--elevation-3);
+      background: var(--sheet-bg);
+      border-radius: 16px 16px 0 0;
       transform: translate(-50%, 105%);
-      transition: transform .4s var(--ease);
+      transition: transform .45s var(--ease);
       z-index: 51;
+      --surface: var(--sheet-surface);
     }
 
     .sheet.in {
@@ -886,168 +878,141 @@
     .sheet-head {
       flex-shrink: 0;
       touch-action: none;
-      border-bottom: 1px solid var(--gray-420);
     }
 
     .grabber {
-      width: 40px;
-      height: 4px;
-      border-radius: 2px;
-      background: var(--gray-420);
-      margin: 8px auto 0;
+      width: 36px;
+      height: 5px;
+      border-radius: 3px;
+      background: var(--label3);
+      margin: 6px auto 0;
     }
 
     .sheet-bar {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 8px;
-      padding: 8px 12px 12px 4px;
+      height: 50px;
+      padding: 0 8px;
     }
 
     .sheet-bar h3 {
-      font-size: 1.125rem;
-      font-weight: 700;
-      line-height: 1.5;
-      color: var(--gray-900);
+      font-size: 17px;
+      font-weight: 600;
     }
 
     .text-btn {
+      height: 44px;
+      padding: 0 12px;
+      color: var(--accent);
+      font-size: 17px;
       justify-self: start;
+      transition: opacity .15s;
     }
 
-    /* 確定ボタン（塗り md） */
+    .text-btn:active {
+      opacity: .4;
+    }
+
     .text-btn.strong {
+      font-weight: 600;
       justify-self: end;
-      min-width: 80px;
-      min-height: 44px;
-      padding: 8px 16px;
-      border: 4px double transparent;
-      background: var(--key-900);
-      color: var(--white);
-      text-decoration: none;
     }
 
-    .text-btn.strong:active {
-      background: var(--key-1200);
-      text-decoration: underline;
-    }
-
-    .text-btn.strong:disabled {
-      cursor: default;
-      background: var(--gray-300);
-      color: var(--gray-50);
+    .text-btn:disabled {
+      color: var(--label3);
     }
 
     .sheet-body {
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
-      padding: 16px 16px calc(24px + env(safe-area-inset-bottom) + var(--kb, 0px));
+      padding: 0 16px calc(28px + env(safe-area-inset-bottom) + var(--kb, 0px));
     }
 
-    /* 金額の入力欄（インプットテキスト lg） */
     .amount {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      height: 72px;
-      padding: 0 16px;
-      border: 1px solid var(--gray-600);
-      border-radius: 8px;
-      background: var(--white);
+      align-items: baseline;
+      justify-content: center;
+      gap: 4px;
+      padding: 14px 0 0;
+      font-family: var(--num);
       font-weight: 700;
       cursor: text;
     }
 
-    .amount:focus-within {
-      outline: 4px solid var(--black);
-      outline-offset: 2px;
-      box-shadow: 0 0 0 2px var(--focus-yellow);
-    }
-
     .amount-cur {
-      font-size: 1.5rem;
-      color: var(--gray-600);
+      font-size: 30px;
+      color: var(--label2);
     }
 
     .amount input {
-      flex: 1;
-      width: auto !important;
-      min-width: 0;
-      height: 100%;
-      font-size: 2.25rem;
+      font-size: 54px;
       font-weight: 700;
-      line-height: 1;
+      letter-spacing: -.5px;
       font-variant-numeric: tabular-nums;
-      color: var(--gray-900);
+      width: 1ch;
+      min-width: 1ch;
+      max-width: calc(100% - 40px);
       background: none;
       border: none;
       outline: none;
-      box-shadow: none;
-      text-align: right;
+      text-align: center;
+      caret-color: var(--accent);
       padding: 0;
     }
 
     .amount input::placeholder {
-      color: var(--gray-420);
+      color: var(--label3);
     }
 
     .amount-hint {
-      text-align: right;
-      font-size: .875rem;
-      color: var(--gray-600);
-      min-height: 24px;
-      margin-top: 4px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--label2);
+      min-height: 19px;
+      margin-bottom: 6px;
     }
 
     .field-label {
-      font-size: 1.0625rem;
-      font-weight: 700;
-      line-height: 1.7;
-      padding: 12px 0 8px;
+      font-size: 13px;
+      color: var(--label2);
+      padding: 16px 16px 7px;
     }
 
-    /* 選択肢（ラジオのタイル） */
     .seg {
+      position: relative;
       display: flex;
-      gap: 8px;
+      height: 40px;
+      padding: 2px;
+      border-radius: 9px;
+      background: var(--fill);
     }
 
     .seg-thumb {
-      display: none;
-    }
-
-    .seg button,
-    .cat-tile {
-      border: 1px solid var(--gray-600);
-      border-radius: 8px;
-      background: var(--white);
-      color: var(--gray-800);
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      left: 2px;
+      border-radius: 7px;
+      background: var(--thumb);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, .12), 0 1px 1px rgba(0, 0, 0, .04);
+      transition: transform .3s var(--ease);
     }
 
     .seg button {
+      position: relative;
       flex: 1;
-      min-height: 48px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      line-height: 1;
+      font-size: 15px;
+      font-weight: 500;
     }
 
-    .seg button.on,
-    .cat-tile.on {
-      border-color: var(--key-900);
-      box-shadow: inset 0 0 0 1px var(--key-900);
-      background: var(--key-50);
-      color: var(--gray-900);
-      font-weight: 700;
-    }
-
-    .seg button.on:focus-visible,
-    .cat-tile.on:focus-visible {
-      box-shadow: inset 0 0 0 1px var(--key-900), 0 0 0 2px var(--focus-yellow);
+    .seg button.on {
+      font-weight: 600;
     }
 
     .cat-grid {
@@ -1060,101 +1025,129 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      padding: 12px 4px 8px;
-      line-height: 1.5;
+      gap: 7px;
+      padding: 12px 4px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      box-shadow: inset 0 0 0 2px transparent;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--label2);
+      transition: box-shadow .2s, color .2s, transform .15s;
+    }
+
+    .cat-tile:active {
+      transform: scale(.96);
+    }
+
+    .cat-tile.on {
+      box-shadow: inset 0 0 0 2px var(--c);
+      color: var(--label);
+      font-weight: 600;
     }
 
     .form-list {
-      margin-top: 4px;
+      background: var(--surface);
+      border-radius: 10px;
+      margin-top: 22px;
+      overflow: hidden;
     }
 
     .form-row {
-      display: block;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 50px;
+      padding: 6px 16px;
+    }
+
+    .form-row+.form-row::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16px;
+      right: 0;
+      height: .5px;
+      background: var(--sep);
     }
 
     .form-row>span {
-      display: block;
-      font-size: 1.0625rem;
-      font-weight: 700;
-      line-height: 1.7;
-      padding: 12px 0 8px;
+      flex-shrink: 0;
+      width: 52px;
     }
 
     .form-row input {
-      display: block;
-      width: 100%;
-      height: 56px;
-      border: 1px solid var(--gray-600);
-      border-radius: 8px;
-      background: var(--white);
-      padding: 12px 16px;
-      color: var(--gray-900);
-      line-height: 1;
-      -webkit-appearance: none;
-      appearance: none;
+      flex: 1;
+      min-width: 0;
+      height: 36px;
+      background: none;
+      border: none;
+      outline: none;
+      font-size: 17px;
     }
 
     .form-row input::placeholder {
-      color: var(--gray-536);
+      color: var(--label3);
     }
 
-    /* 削除ボタン（アウトライン、エラー色） */
+    .form-row input[type=date] {
+      flex: 0 0 auto;
+      margin-left: auto;
+      -webkit-appearance: none;
+      appearance: none;
+      background: var(--fill);
+      border-radius: 7px;
+      padding: 0 10px;
+      color: var(--label);
+      font-variant-numeric: tabular-nums;
+    }
+
     .danger-row {
       width: 100%;
-      min-height: 56px;
-      margin-top: 24px;
-      border: 1px solid currentcolor;
-      border-radius: 8px;
-      background: var(--white);
-      color: var(--error-1);
-      font-weight: 700;
-      line-height: 1;
+      height: 50px;
+      margin-top: 22px;
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--red);
+      font-size: 17px;
+      transition: opacity .15s;
     }
 
     .danger-row:active {
-      background: #fdeeee;
-      color: var(--error-2);
+      opacity: .5;
     }
 
     .chips {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 10px;
     }
 
     .chip {
-      min-height: 44px;
-      border: 1px solid currentcolor;
+      height: 38px;
       border-radius: 8px;
-      background: var(--white);
-      color: var(--key-900);
-      font-weight: 700;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
+      background: var(--surface);
+      font-family: var(--num);
+      font-size: 14px;
+      font-weight: 600;
     }
 
     .chip:active {
-      background: var(--key-300);
-      color: var(--key-1200);
+      opacity: .5;
     }
 
-    /* ── 確認ダイアログ ── */
+    /* ── アクションシート ── */
     .actions {
       position: fixed;
       left: 50%;
       bottom: 0;
       width: 100%;
       max-width: 480px;
-      padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
-      background: var(--white);
-      border: 1px solid var(--black);
-      border-bottom: 0;
-      border-radius: 8px 8px 0 0;
-      box-shadow: var(--elevation-3);
+      padding: 0 8px max(8px, env(safe-area-inset-bottom));
       transform: translate(-50%, 105%);
-      transition: transform .35s var(--ease);
+      transition: transform .4s var(--ease);
       z-index: 61;
     }
 
@@ -1166,41 +1159,44 @@
       z-index: 60;
     }
 
+    .actions-group {
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--glass);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      backdrop-filter: saturate(180%) blur(24px);
+    }
+
     .actions-group+.actions-group {
-      margin-top: 12px;
+      margin-top: 8px;
+      background: var(--sheet-surface);
     }
 
     .actions p {
-      padding-bottom: 16px;
-      color: var(--gray-800);
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--label2);
+      border-bottom: .5px solid var(--sep);
     }
 
     .actions button {
       width: 100%;
-      min-height: 56px;
-      border-radius: 8px;
-      font-weight: 700;
-      line-height: 1;
+      height: 57px;
+      font-size: 20px;
+      color: var(--accent);
+    }
+
+    .actions button:active {
+      background: var(--fill);
     }
 
     .actions button.destructive {
-      border: 4px double transparent;
-      background: var(--error-1);
-      color: var(--white);
-    }
-
-    .actions button.destructive:active {
-      background: var(--error-2);
+      color: var(--red);
     }
 
     .actions button.cancel {
-      border: 1px solid currentcolor;
-      background: var(--white);
-      color: var(--key-900);
-    }
-
-    .actions button.cancel:active {
-      background: var(--key-300);
+      font-weight: 600;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1636,7 +1632,7 @@
       /* 履歴（日付ごと） */
       append(root, sectionHead("履歴", txns.length ? txns.length + "件" : ""));
       if (!txns.length) {
-        append(root, append(e("div", "card"), emptyState("list", "記録がありません", "下の「追加」から支出を記録できます")));
+        append(root, append(e("div", "card"), emptyState("list", "記録がありません", "右下の ＋ から支出を追加できます")));
         return;
       }
       const days = new Map();
@@ -1800,12 +1796,12 @@
       main.replaceChildren(root);
 
       $("dock").replaceChildren(
-        append(e("div", "tabs", { role: "tablist" }), TABS.map(([key, ic, label]) =>
+        append(e("div", "tabs glass", { role: "tablist" }), TABS.map(([key, ic, label]) =>
           append(e("button", "tab" + (tab === key ? " on" : ""), {
             role: "tab", ariaSelected: String(tab === key),
             onclick: () => { if (st.tab !== key) { set({ tab: key, chartSel: null }); window.scrollTo(0, 0); } }
           }), icon(ic, 24, tab === key ? 2.3 : 2), e("span", null, { textContent: label })))),
-        append(e("button", "fab", { ariaLabel: "支出を追加", onclick: () => openExpenseSheet() }), icon("plus", 20, 2.4), txt("追加"))
+        append(e("button", "fab", { ariaLabel: "支出を追加", onclick: () => openExpenseSheet() }), icon("plus", 28, 2.4))
       );
     }
 
