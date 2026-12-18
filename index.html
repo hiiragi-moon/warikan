@@ -7,19 +7,73 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Seisan" />
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
   <link rel="apple-touch-icon"
     href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMTgwIDE4MCI+PHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHJ4PSI0MCIgZmlsbD0iIzExMTExMSIvPjxjaXJjbGUgY3g9IjY2IiBjeT0iOTAiIHI9IjMyIiBmaWxsPSIjM2I4MmY2Ii8+PGNpcmNsZSBjeD0iMTE0IiBjeT0iOTAiIHI9IjMyIiBmaWxsPSIjZWM0ODk5IiBmaWxsLW9wYWNpdHk9IjAuOSIvPjwvc3ZnPg==" />
   <title>Seisan</title>
   <style>
+    /* ── Tokens（iOS のシステムカラーに合わせる） ── */
     :root {
-      --ink: #111;
-      --sub: #8a8a8e;
-      --line: #ececef;
-      --bg: #f6f6f8;
-      --surface: #fff;
-      --blue: #3b82f6;
-      --pink: #ec4899;
-      --radius: 18px;
+      color-scheme: light;
+      --bg: #F2F2F7;
+      --surface: #FFFFFF;
+      --sheet-bg: #F2F2F7;
+      --sheet-surface: #FFFFFF;
+      --label: #000000;
+      --label2: rgba(60, 60, 67, .62);
+      --label3: rgba(60, 60, 67, .32);
+      --sep: rgba(60, 60, 67, .16);
+      --fill: rgba(118, 118, 128, .12);
+      --fill2: rgba(118, 118, 128, .20);
+      --thumb: #FFFFFF;
+      --glass: rgba(255, 255, 255, .78);
+      --glass-line: rgba(0, 0, 0, .06);
+      --bar-bg: rgba(242, 242, 247, .82);
+      --blue: #007AFF;
+      --pink: #FF2D55;
+      --red: #FF3B30;
+      --green: #34C759;
+      /* カテゴリ色（グラフでも使う。明・暗それぞれ検証済みの組） */
+      --c-green: #34C759;
+      --c-orange: #FF9500;
+      --c-red: #FF3B30;
+      --c-purple: #AF52DE;
+      --c-teal: #30B0C7;
+      --c-gray: #8E8E93;
+      --radius: 20px;
+      --num: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+      --ease: cubic-bezier(.32, .72, 0, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #000000;
+        --surface: #1C1C1E;
+        --sheet-bg: #1C1C1E;
+        --sheet-surface: #2C2C2E;
+        --label: #FFFFFF;
+        --label2: rgba(235, 235, 245, .62);
+        --label3: rgba(235, 235, 245, .32);
+        --sep: rgba(84, 84, 88, .6);
+        --fill: rgba(118, 118, 128, .24);
+        --fill2: rgba(118, 118, 128, .36);
+        --thumb: #636366;
+        --glass: rgba(44, 44, 46, .78);
+        --glass-line: rgba(255, 255, 255, .1);
+        --bar-bg: rgba(0, 0, 0, .72);
+        --blue: #0A84FF;
+        --pink: #FF375F;
+        --red: #FF453A;
+        --green: #30D158;
+        --c-green: #2A7E3A;
+        --c-orange: #D58549;
+        --c-red: #E8191E;
+        --c-purple: #8C50A7;
+        --c-teal: #14B0C4;
+        --c-gray: #8E8E93;
+      }
     }
 
     * {
@@ -29,703 +83,1178 @@
       padding: 0;
     }
 
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
       background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, "SF Pro Display", Inter, sans-serif;
-      padding-bottom: env(safe-area-inset-bottom);
+      color: var(--label);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      font-size: 17px;
+      line-height: 1.3;
       -webkit-font-smoothing: antialiased;
     }
 
-    input,
-    select,
-    button {
-      font-family: inherit;
+    body.locked {
+      overflow: hidden;
     }
 
-    input[type=number]::-webkit-inner-spin-button {
-      -webkit-appearance: none;
+    button,
+    input {
+      font: inherit;
+      color: inherit;
     }
 
     button {
       cursor: pointer;
+      background: none;
+      border: none;
+      -webkit-user-select: none;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible,
+    [role=button]:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .ico {
+      display: inline-flex;
+      flex-shrink: 0;
+    }
+
+    .ico svg {
+      display: block;
+    }
+
+    .num {
+      font-family: var(--num);
+      font-variant-numeric: tabular-nums;
     }
 
     .app {
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: 90px;
+      min-height: 100dvh;
+      padding-bottom: calc(118px + env(safe-area-inset-bottom));
     }
 
-    /* ── Header ── */
-    .header {
-      background: var(--surface);
-      padding: 14px 20px 12px;
-      width: 100%;
-      padding-top: calc(14px + env(safe-area-inset-top));
+    /* ── ナビゲーション（月の切り替え） ── */
+    .nav {
       position: sticky;
       top: 0;
       z-index: 10;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .header-top {
+      padding: calc(10px + env(safe-area-inset-top)) 20px 10px;
+      background: var(--bar-bg);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: .5px solid transparent;
+      transition: border-color .2s;
       display: flex;
+      align-items: flex-end;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
+      gap: 12px;
     }
 
-    .logo {
+    .nav.scrolled {
+      border-bottom-color: var(--sep);
+    }
+
+    .nav-year {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--label2);
+    }
+
+    .nav-month {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -.4px;
+      line-height: 1.12;
+    }
+
+    .nav-actions {
       display: flex;
       align-items: center;
       gap: 8px;
+      padding-bottom: 3px;
     }
 
-    .logo svg {
-      display: block;
+    .pill-btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 18px;
+      background: var(--fill);
+      color: var(--blue);
+      font-size: 15px;
+      font-weight: 600;
+      transition: opacity .15s;
     }
 
-    .logo-text {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
+    .pill-btn:active {
+      opacity: .5;
     }
 
-    .btn-add {
-      background: var(--ink);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 9px 16px;
-      font-weight: 700;
-      font-size: 13px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+    .stepper {
+      display: flex;
+      background: var(--fill);
+      border-radius: 18px;
     }
 
-    .month-nav {
+    .stepper button {
+      width: 42px;
+      height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 18px;
+      color: var(--blue);
+      transition: opacity .15s;
     }
 
-    .month-nav button {
-      background: none;
-      border: none;
-      color: var(--sub);
-      padding: 4px;
-      display: inline-flex;
-      align-items: center;
+    .stepper button:active {
+      opacity: .4;
     }
 
-    .month-label {
-      font-size: 14px;
-      font-weight: 700;
-      min-width: 100px;
-      text-align: center;
+    .stepper button+button {
+      border-left: .5px solid var(--sep);
     }
 
-    /* ── Tab bar ── */
-    .tabbar {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--line);
-      display: flex;
-      padding-bottom: env(safe-area-inset-bottom);
-      z-index: 20;
-    }
-
-    .tab-btn {
-      flex: 1;
-      background: none;
-      border: none;
-      padding: 9px 0 7px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-size: 10px;
-      font-weight: 600;
-      color: #b5b5ba;
-    }
-
-    .tab-btn.active {
-      color: var(--ink);
-    }
-
-    .tab-icon {
-      width: 21px;
-      height: 21px;
-      display: inline-flex;
-    }
-
-    /* ── Cards ── */
+    /* ── カードと見出し ── */
     .card {
       background: var(--surface);
       border-radius: var(--radius);
+      margin: 12px 16px 0;
       overflow: hidden;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, .05);
-      margin: 14px 16px 0;
     }
 
-    .section-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--sub);
-      padding: 18px 20px 0;
-      letter-spacing: 0.3px;
-    }
-
-    /* ── Form ── */
-    .form-body {
-      padding: 16px;
-    }
-
-    .payer-row,
-    .split-row {
+    .section-head {
       display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 28px 20px 0;
     }
 
-    .payer-btn {
-      flex: 1;
-      padding: 11px;
-      border-radius: 12px;
-      border: none;
+    .section-head h2 {
+      font-size: 22px;
       font-weight: 700;
-      font-size: 14px;
-      background: var(--bg);
-      color: var(--sub);
+      letter-spacing: -.2px;
     }
 
-    .amount-wrap {
-      position: relative;
-      margin-bottom: 12px;
+    .section-head span {
+      font-size: 15px;
+      color: var(--label2);
     }
 
-    .amount-wrap .prefix {
-      position: absolute;
-      left: 16px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 20px;
-      font-weight: 700;
-      color: #c5c5ca;
-      pointer-events: none;
-    }
-
-    .amount-input {
-      width: 100%;
-      background: var(--bg);
-      border: 2px solid transparent;
-      border-radius: 14px;
-      padding: 14px 16px 14px 40px;
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--ink);
-      transition: border-color .15s;
-      outline: none;
-    }
-
-    .chips {
+    .group-head {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .chip {
-      padding: 7px 13px;
-      border-radius: 20px;
-      border: none;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #fff;
-      opacity: .35;
-      transition: opacity .12s;
-    }
-
-    .chip.active {
-      opacity: 1;
-    }
-
-    .split-btn {
-      flex: 1;
-      padding: 9px 4px;
-      border-radius: 12px;
-      border: none;
+      justify-content: space-between;
+      padding: 18px 32px 0;
       font-size: 13px;
+      color: var(--label2);
+    }
+
+    .group-head+.card {
+      margin-top: 7px;
+    }
+
+    /* ── 精算カード ── */
+    .hero {
+      padding: 20px;
+    }
+
+    .caption {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--label2);
+    }
+
+    .hero-amount {
+      font-family: var(--num);
+      font-size: 46px;
       font-weight: 700;
-      background: var(--bg);
-      color: #b5b5ba;
+      letter-spacing: -.5px;
+      line-height: 1.15;
+      margin-top: 2px;
     }
 
-    .date-note {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .field {
-      width: 100%;
-      background: var(--bg);
-      border: none;
-      border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 15px;
-      color: var(--ink);
-      outline: none;
-    }
-
-    .form-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn-submit {
-      flex: 1;
-      background: var(--ink);
-      color: #fff;
-      border: none;
-      border-radius: 13px;
-      padding: 14px;
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    .btn-cancel {
-      flex: 1;
-      background: var(--bg);
-      color: var(--sub);
-      border: none;
-      border-radius: 13px;
-      padding: 14px;
-      font-size: 15px;
-    }
-
-    /* ── Settlement ── */
-    .settlement-main {
-      padding: 18px 18px 16px;
-    }
-
-    .settlement-row {
+    .flow {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-    }
-
-    .member-tag {
-      border-radius: 7px;
-      padding: 4px 12px;
-      font-weight: 700;
-      font-size: 13px;
-      color: #fff;
-    }
-
-    .arrow {
-      color: #c5c5ca;
-      font-size: 16px;
-    }
-
-    .settlement-amount {
-      font-weight: 800;
-      font-size: 24px;
-      letter-spacing: -0.5px;
-    }
-
-    .settlement-none {
-      font-weight: 700;
+      gap: 6px;
+      margin-top: 10px;
       font-size: 15px;
-      text-align: center;
+      color: var(--label2);
+    }
+
+    .flow .ico {
+      color: var(--label3);
+    }
+
+    .who {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 11px 0 9px;
+      border-radius: 14px;
+      background: var(--fill);
+      color: var(--label);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .hero-clear {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .hero-clear .badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      color: var(--sub);
     }
 
-    .stats-row {
-      display: flex;
-      border-top: 1px solid var(--line);
-    }
-
-    .stat {
-      flex: 1;
-      padding: 11px 14px;
-      border-right: 1px solid var(--line);
-    }
-
-    .stat:last-child {
-      border-right: none;
-    }
-
-    .stat-label {
-      color: var(--sub);
-      font-size: 10.5px;
-      margin-bottom: 3px;
-    }
-
-    .stat-value {
+    .hero-clear b {
+      display: block;
+      font-size: 22px;
       font-weight: 700;
-      font-size: 14px;
     }
 
-    /* ── History ── */
-    .hist-toggle {
-      width: 100%;
+    .hero-clear small {
+      font-size: 14px;
+      color: var(--label2);
+    }
+
+    .hr {
+      height: .5px;
+      background: var(--sep);
+      margin: 18px 0 14px;
+    }
+
+    .paid-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding: 15px 18px;
-      background: var(--surface);
-      border: none;
+      align-items: baseline;
+      font-size: 15px;
+      color: var(--label2);
     }
 
-    .hist-title {
-      font-weight: 700;
+    .paid-head b {
+      font-family: var(--num);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--label);
+    }
+
+    .splitbar {
+      display: flex;
+      gap: 2px;
+      height: 8px;
+      margin: 10px 0 10px;
+    }
+
+    .splitbar i {
+      display: block;
+      height: 100%;
+      border-radius: 4px;
+      min-width: 4px;
+    }
+
+    .legend {
+      display: flex;
+      justify-content: space-between;
       font-size: 14px;
+      color: var(--label2);
     }
 
-    .txn-row {
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend b {
+      font-family: var(--num);
+      font-weight: 600;
+      color: var(--label);
+    }
+
+    /* ── リストの行 ── */
+    .row {
+      position: relative;
       display: flex;
       align-items: center;
-      padding: 12px 16px;
-      gap: 10px;
-      border-top: 1px solid var(--line);
+      gap: 12px;
+      min-height: 62px;
+      padding: 10px 16px;
     }
 
-    .avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
+    .row+.row::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 64px;
+      right: 0;
+      height: .5px;
+      background: var(--sep);
+    }
+
+    .row[role=button] {
+      cursor: pointer;
+      transition: background-color .15s;
+    }
+
+    .row[role=button]:active {
+      background: var(--fill);
+    }
+
+    .cat-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-size: 12px;
-      font-weight: 700;
-      color: #fff;
     }
 
-    .txn-info {
+    .row-main {
       flex: 1;
       min-width: 0;
     }
 
-    .txn-cat {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .cat-badge {
-      border-radius: 5px;
-      padding: 2px 8px;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #fff;
-      flex-shrink: 0;
-    }
-
-    .txn-note {
-      color: var(--sub);
-      font-size: 12.5px;
+    .row-title {
+      font-size: 16px;
+      font-weight: 500;
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .row-sub {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+      font-size: 13px;
+      color: var(--label2);
       white-space: nowrap;
     }
 
-    .txn-date {
-      font-size: 11px;
-      color: #b5b5ba;
-      margin-top: 3px;
+    .row-sub .dot {
+      width: 6px;
+      height: 6px;
     }
 
-    .split-badge {
+    .row-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
       flex-shrink: 0;
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      padding: 3px 9px;
-      font-size: 10px;
-      font-weight: 700;
     }
 
-    .txn-amount {
-      font-size: 14px;
-      font-weight: 700;
-      flex-shrink: 0;
-      letter-spacing: -0.2px;
+    .row-amount {
+      font-family: var(--num);
+      font-size: 17px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
     }
 
-    .icon-btn {
-      background: transparent;
-      border: none;
-      padding: 6px;
-      flex-shrink: 0;
+    .row-pct {
+      font-size: 13px;
+      color: var(--label2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .split-pill {
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 12px;
+      background: var(--fill);
+      color: var(--label2);
+      font-size: 12px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
+      gap: 5px;
+      transition: transform .15s;
+    }
+
+    .split-pill:active {
+      transform: scale(.92);
+    }
+
+    .split-pill .dot {
+      width: 6px;
+      height: 6px;
     }
 
     .empty {
-      padding: 28px;
+      padding: 36px 24px;
       text-align: center;
-      color: #b5b5ba;
-      font-size: 13px;
+      color: var(--label2);
+      font-size: 15px;
+      text-wrap: balance;
     }
 
-    /* ── Stats page ── */
-    .cat-row {
-      display: flex;
-      align-items: center;
-      padding: 12px 16px;
-      gap: 10px;
-      border-top: 1px solid var(--line);
+    .empty .ico {
+      color: var(--label3);
+      margin-bottom: 10px;
     }
 
-    .cat-row:first-child {
-      border-top: none;
-    }
-
-    .cat-color {
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      flex-shrink: 0;
-    }
-
-    .cat-name {
-      flex: 1;
-      font-size: 13px;
+    .empty b {
+      display: block;
+      color: var(--label);
+      font-size: 17px;
       font-weight: 600;
+      margin-bottom: 4px;
     }
 
-    .cat-bar-wrap {
-      width: 72px;
-      height: 5px;
-      background: var(--bg);
-      border-radius: 3px;
-      overflow: hidden;
+    /* ── 分析 ── */
+    .chart-card {
+      padding: 20px 20px 14px;
     }
 
-    .cat-bar {
-      height: 100%;
-      border-radius: 3px;
-    }
-
-    .cat-amount {
-      font-size: 13px;
+    .big {
+      font-family: var(--num);
+      font-size: 32px;
       font-weight: 700;
-      min-width: 66px;
-      text-align: right;
+      letter-spacing: -.3px;
+      line-height: 1.2;
     }
 
-    .cat-pct {
-      font-size: 10.5px;
-      color: #b5b5ba;
-      min-width: 30px;
-      text-align: right;
-    }
-
-    /* ── Bar chart ── */
-    .chart-wrap {
-      padding: 18px 16px 8px;
+    .sub {
+      font-size: 13px;
+      color: var(--label2);
+      margin-top: 2px;
     }
 
     .chart {
+      position: relative;
+      height: 132px;
+      margin-top: 18px;
+      border-bottom: 1px solid var(--sep);
+    }
+
+    .chart-cols,
+    .chart-x {
       display: flex;
-      align-items: flex-end;
-      gap: 8px;
-      height: 130px;
+      padding-right: 34px;
+    }
+
+    .chart-cols {
+      height: 100%;
     }
 
     .chart-col {
       flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
       height: 100%;
-      justify-content: flex-end;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
     }
 
     .chart-bar {
-      width: 100%;
-      max-width: 34px;
-      border-radius: 6px 6px 3px 3px;
-      background: #d9d9de;
-      transition: height .3s;
-      min-height: 2px;
+      width: 24px;
+      min-height: 3px;
+      border-radius: 4px 4px 0 0;
+      background: var(--blue);
+      opacity: .28;
+      transition: opacity .2s;
+      transform-origin: bottom;
+      animation: grow .5s var(--ease) both;
     }
 
-    .chart-bar.current {
-      background: var(--ink);
+    .chart-col.on .chart-bar {
+      opacity: 1;
     }
 
-    .chart-amt {
-      font-size: 9.5px;
-      font-weight: 700;
-      color: var(--sub);
+    .chart-col.zero .chart-bar {
+      background: var(--label3);
     }
 
-    .chart-label {
-      font-size: 10px;
-      color: #b5b5ba;
+    @keyframes grow {
+      from {
+        transform: scaleY(0);
+      }
+    }
+
+    .avg-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 1.5px dashed var(--label2);
+      pointer-events: none;
+    }
+
+    .avg-line span {
+      position: absolute;
+      right: 0;
+      top: -8px;
+      width: 30px;
+      text-align: right;
+      font-size: 11px;
+      line-height: 14px;
       font-weight: 600;
-      padding: 6px 0 12px;
+      color: var(--label2);
+      background: var(--surface);
     }
 
-    .chart-labels {
-      display: flex;
-      gap: 8px;
-    }
-
-    .chart-labels span {
+    .chart-x span {
       flex: 1;
       text-align: center;
-      font-size: 10px;
-      color: #b5b5ba;
+      padding-top: 7px;
+      font-size: 12px;
+      color: var(--label2);
+    }
+
+    .chart-x span.on {
+      color: var(--label);
+      font-weight: 700;
+    }
+
+    .stack {
+      display: flex;
+      gap: 2px;
+      height: 12px;
+      margin: 18px 16px 6px;
+    }
+
+    .stack i {
+      display: block;
+      height: 100%;
+      min-width: 4px;
+      border-radius: 4px;
+    }
+
+    /* ── 目標 ── */
+    .goal-card {
+      padding: 24px 20px 20px;
+      text-align: center;
+    }
+
+    .ring {
+      position: relative;
+      width: 208px;
+      height: 208px;
+      margin: 0 auto;
+    }
+
+    .ring svg {
+      display: block;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      stroke: var(--fill);
+    }
+
+    .ring-value {
+      stroke: var(--blue);
+      transition: stroke-dashoffset .6s var(--ease);
+    }
+
+    .ring.over .ring-value {
+      stroke: var(--red);
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-center .big {
+      font-size: 30px;
+    }
+
+    .ring.over .state {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--red);
+    }
+
+    .duo {
+      display: flex;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: .5px solid var(--sep);
+    }
+
+    .duo>div {
+      flex: 1;
+    }
+
+    .duo>div+div {
+      border-left: .5px solid var(--sep);
+    }
+
+    .duo b {
+      display: block;
+      font-family: var(--num);
+      font-size: 20px;
       font-weight: 600;
-      padding: 6px 0 14px;
+      margin-top: 2px;
     }
 
-    .chart-labels span.current {
-      color: var(--ink);
+    .hint {
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--label2);
     }
 
-    /* ── Goal ── */
-    .goal-body {
-      padding: 16px;
+    .hint b {
+      color: var(--label);
+      font-family: var(--num);
+      font-weight: 600;
     }
 
-    .goal-row {
+    .btn {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .goal-label {
-      font-size: 13px;
+      justify-content: center;
+      width: 100%;
+      height: 50px;
+      border-radius: 14px;
+      font-size: 17px;
       font-weight: 600;
-      color: var(--sub);
+      transition: opacity .15s;
     }
 
-    .goal-amount {
-      font-size: 15px;
-      font-weight: 800;
+    .btn:active {
+      opacity: .6;
     }
 
-    .goal-bar-wrap {
-      height: 10px;
-      background: var(--bg);
-      border-radius: 5px;
-      overflow: hidden;
-      margin-bottom: 8px;
-    }
-
-    .goal-bar {
-      height: 100%;
-      border-radius: 5px;
-      background: var(--ink);
-      transition: width .3s;
-    }
-
-    .goal-bar.over {
-      background: #ef4444;
-    }
-
-    .goal-status {
-      font-size: 12px;
-      color: var(--sub);
-    }
-
-    .goal-status b {
-      color: var(--ink);
-    }
-
-    .goal-status.over b {
-      color: #ef4444;
-    }
-
-    .goal-edit-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .goal-input {
-      flex: 1;
-      background: var(--bg);
-      border: none;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 15px;
-      font-weight: 700;
-      outline: none;
-    }
-
-    .goal-save {
-      background: var(--ink);
+    .btn.primary {
+      background: var(--blue);
       color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 18px;
-      font-weight: 700;
-      font-size: 13px;
     }
 
-    .goal-set-link {
+    .btn.tinted {
+      background: var(--fill);
+      color: var(--blue);
+    }
+
+    .goal-card .btn {
+      margin-top: 18px;
+    }
+
+    /* ── タブバー（フローティング） ── */
+    .dock {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      padding: 0 16px max(14px, env(safe-area-inset-bottom));
+      display: flex;
+      gap: 10px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .dock>* {
+      pointer-events: auto;
+    }
+
+    .glass {
+      background: var(--glass);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      backdrop-filter: saturate(180%) blur(24px);
+      border: .5px solid var(--glass-line);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, .12), 0 1px 3px rgba(0, 0, 0, .06);
+    }
+
+    .tabs {
+      flex: 1;
+      display: flex;
+      height: 62px;
+      padding: 4px;
+      border-radius: 31px;
+    }
+
+    .tab {
+      flex: 1;
+      border-radius: 27px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--label2);
+      transition: background-color .2s, color .2s;
+    }
+
+    .tab.on {
+      background: var(--fill);
+      color: var(--blue);
+    }
+
+    .fab {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(0, 122, 255, .35), 0 1px 3px rgba(0, 0, 0, .1);
+      transition: transform .2s var(--ease);
+    }
+
+    .fab:active {
+      transform: scale(.92);
+    }
+
+    /* ── シート ── */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .4);
+      opacity: 0;
+      transition: opacity .3s;
+      z-index: 50;
+    }
+
+    .backdrop.in {
+      opacity: 1;
+    }
+
+    .sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      max-height: calc(100vh - 28px - env(safe-area-inset-top));
+      max-height: calc(100dvh - 28px - env(safe-area-inset-top));
+      display: flex;
+      flex-direction: column;
+      background: var(--sheet-bg);
+      border-radius: 24px 24px 0 0;
+      transform: translate(-50%, 105%);
+      transition: transform .45s var(--ease);
+      z-index: 51;
+      --surface: var(--sheet-surface);
+    }
+
+    .sheet.in {
+      transform: translate(-50%, 0);
+    }
+
+    .sheet-head {
+      flex-shrink: 0;
+      touch-action: none;
+    }
+
+    .grabber {
+      width: 36px;
+      height: 5px;
+      border-radius: 3px;
+      background: var(--label3);
+      margin: 6px auto 0;
+    }
+
+    .sheet-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      height: 50px;
+      padding: 0 8px;
+    }
+
+    .sheet-bar h3 {
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .text-btn {
+      height: 44px;
+      padding: 0 12px;
+      color: var(--blue);
+      font-size: 17px;
+      justify-self: start;
+      transition: opacity .15s;
+    }
+
+    .text-btn:active {
+      opacity: .4;
+    }
+
+    .text-btn.strong {
+      font-weight: 600;
+      justify-self: end;
+    }
+
+    .text-btn:disabled {
+      color: var(--label3);
+    }
+
+    .sheet-body {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 0 16px calc(28px + env(safe-area-inset-bottom) + var(--kb, 0px));
+    }
+
+    .amount {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 4px;
+      padding: 14px 0 0;
+      font-family: var(--num);
+      font-weight: 700;
+      cursor: text;
+    }
+
+    .amount-cur {
+      font-size: 30px;
+      color: var(--label2);
+    }
+
+    .amount input {
+      font-size: 54px;
+      font-weight: 700;
+      letter-spacing: -.5px;
+      font-variant-numeric: tabular-nums;
+      width: 1ch;
+      min-width: 1ch;
+      max-width: calc(100% - 40px);
       background: none;
       border: none;
-      color: var(--sub);
-      font-size: 12px;
+      outline: none;
+      text-align: center;
+      caret-color: var(--blue);
+      padding: 0;
+    }
+
+    .amount input::placeholder {
+      color: var(--label3);
+    }
+
+    .amount-hint {
+      text-align: center;
+      font-size: 14px;
+      color: var(--label2);
+      min-height: 19px;
+      margin-bottom: 6px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      color: var(--label2);
+      padding: 16px 16px 7px;
+    }
+
+    .seg {
+      position: relative;
+      display: flex;
+      height: 40px;
+      padding: 2px;
+      border-radius: 11px;
+      background: var(--fill);
+    }
+
+    .seg-thumb {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      left: 2px;
+      border-radius: 9px;
+      background: var(--thumb);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, .12), 0 1px 1px rgba(0, 0, 0, .04);
+      transition: transform .3s var(--ease);
+    }
+
+    .seg button {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .seg button.on {
       font-weight: 600;
-      padding: 4px 0;
-      text-decoration: underline;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .cat-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 4px 10px;
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: inset 0 0 0 2px transparent;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--label2);
+      transition: box-shadow .2s, color .2s, transform .15s;
+    }
+
+    .cat-tile:active {
+      transform: scale(.96);
+    }
+
+    .cat-tile.on {
+      box-shadow: inset 0 0 0 2px var(--c);
+      color: var(--label);
+      font-weight: 600;
+    }
+
+    .form-list {
+      background: var(--surface);
+      border-radius: 14px;
+      margin-top: 22px;
+      overflow: hidden;
+    }
+
+    .form-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 50px;
+      padding: 6px 16px;
+    }
+
+    .form-row+.form-row::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16px;
+      right: 0;
+      height: .5px;
+      background: var(--sep);
+    }
+
+    .form-row>span {
+      flex-shrink: 0;
+      width: 52px;
+    }
+
+    .form-row input {
+      flex: 1;
+      min-width: 0;
+      height: 36px;
+      background: none;
+      border: none;
+      outline: none;
+      font-size: 17px;
+    }
+
+    .form-row input::placeholder {
+      color: var(--label3);
+    }
+
+    .form-row input[type=date] {
+      flex: 0 0 auto;
+      margin-left: auto;
+      -webkit-appearance: none;
+      appearance: none;
+      background: var(--fill);
+      border-radius: 9px;
+      padding: 0 10px;
+      color: var(--label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .danger-row {
+      width: 100%;
+      height: 50px;
+      margin-top: 22px;
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--red);
+      font-size: 17px;
+      transition: opacity .15s;
+    }
+
+    .danger-row:active {
+      opacity: .5;
+    }
+
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      height: 38px;
+      border-radius: 19px;
+      background: var(--surface);
+      font-family: var(--num);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .chip:active {
+      opacity: .5;
+    }
+
+    /* ── アクションシート ── */
+    .actions {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      padding: 0 8px max(8px, env(safe-area-inset-bottom));
+      transform: translate(-50%, 105%);
+      transition: transform .4s var(--ease);
+      z-index: 61;
+    }
+
+    .actions.in {
+      transform: translate(-50%, 0);
+    }
+
+    .backdrop.top {
+      z-index: 60;
+    }
+
+    .actions-group {
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--glass);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      backdrop-filter: saturate(180%) blur(24px);
+    }
+
+    .actions-group+.actions-group {
+      margin-top: 8px;
+      background: var(--sheet-surface);
+    }
+
+    .actions p {
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--label2);
+      border-bottom: .5px solid var(--sep);
+    }
+
+    .actions button {
+      width: 100%;
+      height: 57px;
+      font-size: 20px;
+      color: var(--blue);
+    }
+
+    .actions button:active {
+      background: var(--fill);
+    }
+
+    .actions button.destructive {
+      color: var(--red);
+    }
+
+    .actions button.cancel {
+      font-weight: 600;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
     }
   </style>
 </head>
 
 <body>
-  <div class="app" id="app"></div>
+  <div class="app">
+    <header class="nav" id="nav"></header>
+    <main id="main"></main>
+  </div>
+  <nav class="dock" id="dock" aria-label="メニュー"></nav>
+  <div id="layer"></div>
+
   <script>
     /* ═══ Constants ═══ */
-    const CATEGORIES = ["食費(スーパー)", "食費(コンビニ)", "食費(外食)", "娯楽", "買い物", "その他"];
-    const CAT_COLOR = {
-      "食費(スーパー)": "#22c55e", "食費(コンビニ)": "#f97316",
-      "食費(外食)": "#ef4444", "娯楽": "#a855f7",
-      "買い物": "#ec4899", "その他": "#6b7280"
-    };
-    const MEMBERS = ["自分", "彼女"];
-    const SPLITS = [
-      { key: "half", label: "折半", bg: "#333" },
-      { key: "me", label: "自分", bg: "#3b82f6" },
-      { key: "her", label: "彼女", bg: "#ec4899" },
+    const CATS = [
+      { key: "食費(スーパー)", label: "スーパー", color: "var(--c-green)", icon: "cart" },
+      { key: "食費(コンビニ)", label: "コンビニ", color: "var(--c-orange)", icon: "store" },
+      { key: "食費(外食)", label: "外食", color: "var(--c-red)", icon: "utensils" },
+      { key: "娯楽", label: "娯楽", color: "var(--c-purple)", icon: "gamepad" },
+      { key: "買い物", label: "買い物", color: "var(--c-teal)", icon: "bag" },
+      { key: "その他", label: "その他", color: "var(--c-gray)", icon: "dots" },
     ];
-    const MC = { "自分": "#3b82f6", "彼女": "#ec4899" };
+    const OTHER = CATS[CATS.length - 1];
+    const catOf = key => CATS.find(c => c.key === key) || OTHER;
+    const MEMBERS = ["自分", "彼女"];
+    const MC = { "自分": "var(--blue)", "彼女": "var(--pink)" };
+    const SPLITS = [
+      { key: "half", label: "折半", pill: "折半", color: null },
+      { key: "me", label: "自分", pill: "自分負担", color: MC["自分"] },
+      { key: "her", label: "彼女", pill: "彼女負担", color: MC["彼女"] },
+    ];
+    const splitOf = k => SPLITS.find(s => s.key === k) || SPLITS[0];
 
-    const fmt = n => "¥" + Math.abs(Math.round(n)).toLocaleString();
+    /* ═══ 日付と金額 ═══ */
+    const pad = n => String(n).padStart(2, "0");
+    const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    const today = () => ymd(new Date());           // 端末の日付（UTC にしない）
+    const parseDate = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d || 1); };
     const toMonth = d => d.slice(0, 7);
-    const fmtMonth = m => { const [y, mo] = m.split("-"); return y + "年" + parseInt(mo) + "月"; };
-    const monthShort = m => parseInt(m.split("-")[1]) + "月";
-    const today = () => new Date().toISOString().slice(0, 10);
     const curMonth = () => toMonth(today());
-    const blank = () => ({ paidBy: "自分", category: "食費(スーパー)", amount: "", date: today(), note: "", split: "half" });
-    const splitOf = k => SPLITS.find(s => s.key === k);
+    const monthNum = m => parseInt(m.split("-")[1]);
+    const fmtMonth = m => m.split("-")[0] + "年" + monthNum(m) + "月";
+    const addMonths = (m, delta) => { const d = parseDate(m + "-01"); d.setMonth(d.getMonth() + delta); return toMonth(ymd(d)); };
+    const lastNMonths = (m, n) => Array.from({ length: n }, (_, i) => addMonths(m, i - n + 1));
+    const fmt = n => "¥" + Math.abs(Math.round(n)).toLocaleString("ja-JP");
+    function dayLabel(s) {
+      const t = new Date(), y = new Date(); y.setDate(y.getDate() - 1);
+      if (s === ymd(t)) return "今日";
+      if (s === ymd(y)) return "昨日";
+      const d = parseDate(s);
+      return (d.getMonth() + 1) + "月" + d.getDate() + "日（" + "日月火水木金土"[d.getDay()] + "）";
+    }
 
     /* ═══ Storage ═══ */
     const KEY_TXNS = "seisan_txns";
@@ -734,36 +1263,56 @@
     const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
 
     /* ═══ Icons ═══ */
-    const ICONS = {
-      home: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
-      stats: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
-      target: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
-      plus: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
-      close: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
-      edit: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
-      trash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>',
-      chevUp: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>',
-      chevDown: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>',
-      chevLeft: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>',
-      chevRight: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>',
-      check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+    const PATHS = {
+      home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+      stats: '<path d="M6 20v-6"/><path d="M12 20V4"/><path d="M18 20v-10"/>',
+      target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+      plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
+      chevLeft: '<path d="m15 18-6-6 6-6"/>',
+      chevRight: '<path d="m9 18 6-6-6-6"/>',
+      arrow: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+      check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+      alert: '<path d="M12 8v5"/><path d="M12 16.5v.01"/><circle cx="12" cy="12" r="9"/>',
+      list: '<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>',
+      cart: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+      store: '<path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M3 9.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12.5V20h14v-7.5"/><path d="M10 20v-4h4v4"/>',
+      utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+      gamepad: '<path d="M6 11h4"/><path d="M8 9v4"/><path d="M15 12h.01"/><path d="M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>',
+      bag: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+      dots: '<path d="M5 12h.01"/><path d="M12 12h.01"/><path d="M19 12h.01"/>',
     };
-    const LOGO = '<svg width="26" height="26" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#111"/><circle cx="18" cy="24" r="9" fill="#3b82f6"/><circle cx="30" cy="24" r="9" fill="#ec4899" fill-opacity="0.9"/></svg>';
+    function icon(name, size = 22, width = 2) {
+      const s = document.createElement("span");
+      s.className = "ico";
+      s.setAttribute("aria-hidden", "true");
+      s.innerHTML = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + width + '" stroke-linecap="round" stroke-linejoin="round">' + PATHS[name] + '</svg>';
+      return s;
+    }
 
-    function svgEl(name) { const s = document.createElement("span"); s.innerHTML = ICONS[name]; s.style.display = "inline-flex"; return s; }
+    /* ═══ DOM helpers ═══ */
+    function e(tag, cls, props) {
+      const el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (props) Object.entries(props).forEach(([k, v]) => {
+        if (k.startsWith("on")) el.addEventListener(k.slice(2).toLowerCase(), v);
+        else if (k === "style") Object.entries(v).forEach(([p, val]) => p.startsWith("--") ? el.style.setProperty(p, val) : el.style[p] = val);
+        else if (k.startsWith("aria") || k === "role") el.setAttribute(k.replace(/^aria(?=[A-Z])/, "aria-").toLowerCase(), v);
+        else el[k] = v;
+      });
+      return el;
+    }
+    function append(p, ...ch) { ch.flat().forEach(c => c != null && c !== false && p.append(c)); return p; }
+    const dot = color => e("i", "dot", { style: { background: color } });
+    const $ = id => document.getElementById(id);
 
     /* ═══ State ═══ */
     let st = {
       txns: load(KEY_TXNS, []),
       goals: load(KEY_GOALS, {}),     // { "2026-06": 50000 }
       month: curMonth(),
-      form: blank(), showForm: false,
-      editId: null, editForm: null,
-      showHist: true, tab: "home",
-      editingGoal: false,
+      tab: "home",
+      chartSel: null,                 // 分析のグラフで選んだ月
     };
-    let formDraft = { amount: "", note: "", date: today() };
-    let editDraft = { amount: "", note: "", date: "" };
 
     function set(patch) {
       st = Object.assign({}, st, typeof patch === "function" ? patch(st) : patch);
@@ -771,24 +1320,9 @@
       save(KEY_GOALS, st.goals);
       render();
     }
-
-    function shiftMonth(delta) {
-      const [y, m] = st.month.split("-").map(Number);
-      const d = new Date(y, m - 1 + delta, 1);
-      const nm = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
-      formDraft = { amount: "", note: "", date: today() };
-      set({ month: nm, form: blank(), showForm: false, editId: null, editingGoal: false });
-    }
-
-    function lastNMonths(month, n) {
-      const arr = [];
-      const [y, m] = month.split("-").map(Number);
-      for (let i = n - 1; i >= 0; i--) {
-        const d = new Date(y, m - 1 - i, 1);
-        arr.push(d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"));
-      }
-      return arr;
-    }
+    const setMonth = m => set({ month: m, chartSel: null });
+    const txnsOf = m => st.txns.filter(t => toMonth(t.date) === m);
+    const sum = txns => txns.reduce((s, t) => s + t.amount, 0);
 
     function calcSettlement(txns) {
       const d = txns.reduce((acc, t) => {
@@ -800,372 +1334,474 @@
       return null;
     }
 
-    /* ═══ DOM helpers ═══ */
-    function e(tag, cls, props) {
-      const el = document.createElement(tag);
-      if (cls) el.className = cls;
-      if (props) Object.entries(props).forEach(([k, v]) => {
-        if (k.startsWith("on")) el.addEventListener(k.slice(2).toLowerCase(), v);
-        else if (k === "style") Object.assign(el.style, v);
-        else el[k] = v;
-      });
-      return el;
-    }
-    function append(p, ...ch) { ch.flat().forEach(c => c != null && p.append(c)); return p; }
-    function txt(s) { return document.createTextNode(s); }
-
-    /* ═══ Form builder ═══ */
-    function buildForm(form, draft, onFormChange, onSubmit, onCancel, submitLabel) {
-      const catColor = CAT_COLOR[form.category] || "#333";
-      const wrap = e("div", "form-body");
-
-      const payerRow = append(e("div", "payer-row"),
-        ...MEMBERS.map(p => {
-          const b = e("button", "payer-btn", { textContent: p + "が払う", onclick: () => onFormChange("paidBy", p) });
-          if (form.paidBy === p) { b.style.backgroundColor = MC[p]; b.style.color = "#fff"; }
-          return b;
-        })
-      );
-
-      const amountWrap = e("div", "amount-wrap");
-      const prefix = e("span", "prefix"); prefix.textContent = "¥";
-      const amountInput = e("input", "amount-input", { type: "number", inputMode: "numeric", placeholder: "0" });
-      amountInput.style.borderColor = catColor;
-      amountInput.value = draft.amount;
-      amountInput.addEventListener("input", ev => { draft.amount = ev.target.value; });
-      append(amountWrap, prefix, amountInput);
-
-      const chips = append(e("div", "chips"),
-        ...CATEGORIES.map(c => {
-          const b = e("button", "chip" + (form.category === c ? " active" : ""), { textContent: c, onclick: () => onFormChange("category", c) });
-          b.style.backgroundColor = CAT_COLOR[c];
-          return b;
-        })
-      );
-
-      const splitRow = append(e("div", "split-row"),
-        ...SPLITS.map(m => {
-          const b = e("button", "split-btn", { textContent: m.label, onclick: () => onFormChange("split", m.key) });
-          if (form.split === m.key) { b.style.backgroundColor = m.bg; b.style.color = "#fff"; }
-          return b;
-        })
-      );
-
-      const dateNote = e("div", "date-note");
-      const dateInput = e("input", "field", { type: "date" });
-      dateInput.value = draft.date;
-      dateInput.addEventListener("change", ev => { draft.date = ev.target.value; });
-      const noteInput = e("input", "field", { placeholder: "メモ" });
-      noteInput.value = draft.note;
-      noteInput.addEventListener("input", ev => { draft.note = ev.target.value; });
-      append(dateNote, dateInput, noteInput);
-
-      const actions = append(e("div", "form-actions"),
-        e("button", "btn-submit", { textContent: submitLabel, onclick: () => onSubmit(amountInput.value, dateInput.value, noteInput.value) }),
-        onCancel ? e("button", "btn-cancel", { textContent: "キャンセル", onclick: onCancel }) : null
-      );
-
-      return append(wrap, payerRow, amountWrap, chips, splitRow, dateNote, actions);
+    function byCategory(txns) {
+      const totals = new Map(CATS.map(c => [c, 0]));
+      txns.forEach(t => { const c = catOf(t.category); totals.set(c, totals.get(c) + t.amount); });
+      return [...totals].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).map(([cat, amount]) => ({ cat, amount }));
     }
 
-    /* ═══ Home ═══ */
-    function renderHome(root, monthTxns) {
-      const { form, showForm, editId, editForm, showHist } = st;
-      const settlement = calcSettlement(monthTxns);
-      const total = monthTxns.reduce((s, t) => s + t.amount, 0);
-      const paid = { "自分": 0, "彼女": 0 };
-      monthTxns.forEach(t => paid[t.paidBy] += t.amount);
+    /* ═══ シート ═══ */
+    const layer = $("layer");
+    let openCount = 0;
+    function lock(on) {
+      openCount += on ? 1 : -1;
+      document.body.classList.toggle("locked", openCount > 0);
+    }
+    function mount(backdrop, panel) {
+      append(layer, backdrop, panel);
+      lock(true);
+      panel.getBoundingClientRect();            // 初期位置を確定させてから動かす
+      backdrop.classList.add("in");
+      panel.classList.add("in");
+      let closed = false;
+      return () => {
+        if (closed) return;
+        closed = true;
+        backdrop.classList.remove("in");
+        panel.classList.remove("in");
+        panel.style.transform = "";
+        lock(false);
+        setTimeout(() => { backdrop.remove(); panel.remove(); }, 460);
+      };
+    }
 
-      if (showForm) {
-        const formCard = e("div", "card");
-        append(formCard, buildForm(form, formDraft,
-          (k, v) => set({ form: Object.assign({}, st.form, { [k]: v }) }),
-          (amount, date, note) => {
-            if (!amount || isNaN(amount)) return;
-            set(s => ({ txns: [...s.txns, Object.assign({}, st.form, { id: Date.now(), amount: Number(amount), date, note })], form: blank(), showForm: false }));
-            formDraft = { amount: "", note: "", date: today() };
-          }, null, "追加する"
-        ));
-        append(root, formCard);
-      }
+    function openSheet({ title, confirmLabel, onConfirm, build }) {
+      const backdrop = e("div", "backdrop");
+      const sheet = e("div", "sheet", { role: "dialog", ariaModal: "true", ariaLabel: title });
+      const head = e("div", "sheet-head");
+      const bar = e("div", "sheet-bar");
+      const cancel = e("button", "text-btn", { textContent: "キャンセル", onclick: () => close() });
+      const confirm = e("button", "text-btn strong", { textContent: confirmLabel, onclick: () => { if (!confirm.disabled) onConfirm(close); } });
+      append(bar, cancel, e("h3", null, { textContent: title }), confirm);
+      append(head, e("div", "grabber"), bar);
+      const body = e("div", "sheet-body");
+      append(sheet, head, body);
+      const api = { close: () => close(), setValid: ok => { confirm.disabled = !ok; } };
+      build(body, api);
 
-      /* Settlement */
-      const settlCard = e("div", "card");
-      const settlMain = e("div", "settlement-main");
-      if (settlement) {
-        const row = e("div", "settlement-row");
-        const tags = e("div", "", { style: { display: "flex", alignItems: "center", gap: "8px" } });
-        append(tags,
-          e("span", "member-tag", { textContent: settlement.from, style: { backgroundColor: MC[settlement.from] } }),
-          e("span", "arrow", { textContent: "→" }),
-          e("span", "member-tag", { textContent: settlement.to, style: { backgroundColor: MC[settlement.to] } })
-        );
-        const amt = e("span", "settlement-amount"); amt.textContent = fmt(settlement.amount);
-        append(row, tags, amt); append(settlMain, row);
-      } else {
-        const none = e("div", "settlement-none");
-        append(none, svgEl("check"), txt("精算なし"));
-        append(settlMain, none);
-      }
-      const statsRow = e("div", "stats-row");
-      ["自分", "彼女", "合計"].forEach((label, i) => {
-        const stat = e("div", "stat");
-        append(stat,
-          e("div", "stat-label", { textContent: i < 2 ? label + "が支払い" : "合計" }),
-          e("div", "stat-value", { textContent: fmt(i < 2 ? paid[label] : total) })
-        );
-        append(statsRow, stat);
+      /* 入力欄以外をタップしたらキーボードを閉じる */
+      body.addEventListener("pointerdown", ev => {
+        const a = document.activeElement;
+        if (a && a.tagName === "INPUT" && !ev.target.closest("input, label")) a.blur();
       });
-      append(settlCard, settlMain, statsRow);
-      append(root, settlCard);
 
-      /* History */
-      const histCard = e("div", "card");
-      const histToggle = e("button", "hist-toggle", { onclick: () => set({ showHist: !showHist }) });
-      append(histToggle,
-        e("span", "hist-title", { textContent: "履歴 (" + monthTxns.length + ")" }),
-        (() => { const s = e("span"); s.innerHTML = showHist ? ICONS.chevUp : ICONS.chevDown; s.style.color = "#b5b5ba"; return s; })()
+      /* 見出しを下に引いて閉じる */
+      let startY = null, dy = 0;
+      head.addEventListener("pointerdown", ev => { if (ev.target.closest("button")) return; startY = ev.clientY; dy = 0; head.setPointerCapture(ev.pointerId); sheet.style.transition = "none"; });
+      head.addEventListener("pointermove", ev => { if (startY == null) return; dy = Math.max(0, ev.clientY - startY); sheet.style.transform = "translate(-50%, " + dy + "px)"; });
+      const end = () => { if (startY == null) return; startY = null; sheet.style.transition = ""; if (dy > 110) close(); else sheet.style.transform = ""; };
+      head.addEventListener("pointerup", end);
+      head.addEventListener("pointercancel", end);
+
+      backdrop.addEventListener("click", () => close());
+      const onKey = ev => { if (ev.key === "Escape") close(); };
+      document.addEventListener("keydown", onKey);
+      const unmount = mount(backdrop, sheet);
+      function close() { document.removeEventListener("keydown", onKey); if (document.activeElement) document.activeElement.blur(); unmount(); }
+      return api;
+    }
+
+    function actionSheet({ message, label, onConfirm }) {
+      const backdrop = e("div", "backdrop top");
+      const panel = e("div", "actions", { role: "dialog", ariaModal: "true" });
+      const main = append(e("div", "actions-group"),
+        e("p", null, { textContent: message }),
+        e("button", "destructive", { textContent: label, onclick: () => { close(); onConfirm(); } })
       );
-      append(histCard, histToggle);
+      const cancel = append(e("div", "actions-group"), e("button", "cancel", { textContent: "キャンセル", onclick: () => close() }));
+      append(panel, main, cancel);
+      backdrop.addEventListener("click", () => close());
+      const close = mount(backdrop, panel);
+    }
 
-      if (showHist) {
-        if (monthTxns.length === 0) {
-          append(histCard, e("div", "empty", { textContent: "この月の記録はありません" }));
-        } else {
-          [...monthTxns].sort((a, b) => b.date.localeCompare(a.date)).forEach(t => {
-            const wrap = e("div");
-            if (editId === t.id) {
-              append(wrap, buildForm(editForm, editDraft,
-                (k, v) => set({ editForm: Object.assign({}, st.editForm, { [k]: v }) }),
-                (amount, date, note) => {
-                  if (!amount || isNaN(amount)) return;
-                  set(s => ({ txns: s.txns.map(x => x.id === editId ? Object.assign({}, st.editForm, { amount: Number(amount), date, note }) : x), editId: null, editForm: null }));
-                }, () => set({ editId: null, editForm: null }), "保存"
-              ));
-            } else {
-              const row = e("div", "txn-row");
-              const avatar = e("div", "avatar", { textContent: t.paidBy === "自分" ? "私" : "彼", style: { backgroundColor: MC[t.paidBy] } });
-              const info = e("div", "txn-info");
-              const catLine = e("div", "txn-cat");
-              const badge = e("span", "cat-badge", { textContent: t.category, style: { backgroundColor: CAT_COLOR[t.category] } });
-              append(catLine, badge);
-              if (t.note) append(catLine, e("span", "txn-note", { textContent: t.note }));
-              append(info, catLine, e("div", "txn-date", { textContent: t.date }));
-              const sp = splitOf(t.split);
-              const spBadge = e("button", "split-badge", {
-                textContent: sp.label, style: { backgroundColor: sp.bg },
-                onclick: () => {
-                  const i = SPLITS.findIndex(s => s.key === t.split);
-                  set(s => ({ txns: s.txns.map(x => x.id !== t.id ? x : Object.assign({}, x, { split: SPLITS[(i + 1) % SPLITS.length].key })) }));
-                }
-              });
-              const amt = e("div", "txn-amount", { textContent: fmt(t.amount) });
-              const editBtn = e("button", "icon-btn", {
-                style: { color: "#c5c5ca" },
-                onclick: () => { editDraft = { amount: String(t.amount), note: t.note, date: t.date }; set({ editId: t.id, editForm: Object.assign({}, t) }); }
-              });
-              editBtn.innerHTML = ICONS.edit;
-              const delBtn = e("button", "icon-btn", {
-                style: { color: "#d9d9de" },
-                onclick: () => set(s => ({ txns: s.txns.filter(x => x.id !== t.id) }))
-              });
-              delBtn.innerHTML = ICONS.trash;
-              append(row, avatar, info, spBadge, amt, editBtn, delBtn);
-              append(wrap, row);
-            }
-            append(histCard, wrap);
+    /* キーボードに隠れる分だけ、シートの下に余白を足す */
+    if (window.visualViewport) {
+      const vv = window.visualViewport;
+      const sync = () => document.documentElement.style.setProperty("--kb", Math.max(0, window.innerHeight - vv.height - vv.offsetTop) + "px");
+      vv.addEventListener("resize", sync);
+      vv.addEventListener("scroll", sync);
+    }
+
+    /* ═══ フォーム部品 ═══ */
+    function amountField(initial, onChange) {
+      const wrap = e("label", "amount");
+      const input = e("input", null, { type: "text", inputMode: "numeric", placeholder: "0", autocomplete: "off", ariaLabel: "金額" });
+      input.setAttribute("pattern", "[0-9]*");
+      const sync = () => {
+        const digits = input.value
+          .replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+          .replace(/\D/g, "").replace(/^0+/, "").slice(0, 9);
+        input.value = digits ? Number(digits).toLocaleString("ja-JP") : "";
+        input.style.width = Math.max(1, input.value.length) + "ch";
+        onChange(digits ? Number(digits) : 0);
+      };
+      input.addEventListener("input", ev => { if (!ev.isComposing) sync(); });
+      input.addEventListener("compositionend", sync);
+      input.value = initial ? String(Math.round(initial)) : "";
+      append(wrap, e("span", "amount-cur", { textContent: "¥" }), input);
+      return { el: wrap, input, sync, set: v => { input.value = String(v); sync(); } };
+    }
+
+    function segmented(options, value, onChange) {
+      const wrap = e("div", "seg", { role: "radiogroup" });
+      const thumb = e("div", "seg-thumb", { style: { width: "calc((100% - 4px) / " + options.length + ")" } });
+      append(wrap, thumb);
+      const buttons = options.map(o => {
+        const b = e("button", null, { type: "button", role: "radio", onclick: () => { select(o.key); onChange(o.key); } });
+        append(b, o.color ? dot(o.color) : null, e("span", null, { textContent: o.label }));
+        return b;
+      });
+      function select(key) {
+        const i = Math.max(0, options.findIndex(o => o.key === key));
+        thumb.style.transform = "translateX(" + i * 100 + "%)";
+        buttons.forEach((b, j) => { b.classList.toggle("on", i === j); b.setAttribute("aria-checked", i === j); });
+      }
+      select(value);
+      return append(wrap, buttons);
+    }
+
+    /* ═══ 支出の追加・編集 ═══ */
+    function openExpenseSheet(txn) {
+      const editing = !!txn;
+      const draft = editing
+        ? Object.assign({}, txn, { category: catOf(txn.category).key, split: splitOf(txn.split).key })
+        : { paidBy: "自分", category: CATS[0].key, amount: 0, date: today(), note: "", split: "half" };
+
+      const sheet = openSheet({
+        title: editing ? "支出を編集" : "支出を追加",
+        confirmLabel: editing ? "保存" : "追加",
+        onConfirm: close => {
+          const date = draft.date || today();
+          const item = Object.assign({}, draft, { date, note: draft.note.trim() });
+          close();
+          set(s => ({
+            txns: editing ? s.txns.map(x => x.id === txn.id ? item : x) : [...s.txns, Object.assign(item, { id: Date.now() })],
+            month: toMonth(date), chartSel: null,
+          }));
+        },
+        build: (body, api) => {
+          const hint = e("div", "amount-hint");
+          const refresh = () => {
+            api.setValid(draft.amount > 0);
+            hint.textContent = !draft.amount ? "" :
+              draft.split === "half" ? "ひとり " + fmt(draft.amount / 2) + " ずつ" :
+                (draft.split === "me" ? "自分" : "彼女") + "が全額負担";
+          };
+          const amount = amountField(draft.amount, v => { draft.amount = v; refresh(); });
+
+          const payer = segmented(MEMBERS.map(m => ({ key: m, label: m, color: MC[m] })), draft.paidBy, v => { draft.paidBy = v; });
+
+          const grid = e("div", "cat-grid", { role: "radiogroup" });
+          const tiles = CATS.map(c => {
+            const b = e("button", "cat-tile", { type: "button", role: "radio", style: { "--c": c.color }, onclick: () => { draft.category = c.key; pick(); } });
+            append(b, append(e("span", "cat-ico", { style: { background: c.color } }), icon(c.icon, 20)), e("span", null, { textContent: c.label }));
+            return b;
           });
+          const pick = () => tiles.forEach((b, i) => { const on = CATS[i].key === draft.category; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
+          pick();
+          append(grid, tiles);
+
+          const split = segmented(SPLITS, draft.split, v => { draft.split = v; refresh(); });
+
+          const dateInput = e("input", null, { type: "date", value: draft.date, ariaLabel: "日付", onchange: ev => { draft.date = ev.target.value; } });
+          const noteInput = e("input", null, { type: "text", value: draft.note || "", placeholder: "任意", maxLength: 60, enterKeyHint: "done", ariaLabel: "メモ", oninput: ev => { draft.note = ev.target.value; } });
+          noteInput.addEventListener("keydown", ev => { if (ev.key === "Enter") noteInput.blur(); });
+          draft.note = draft.note || "";
+          const list = append(e("div", "form-list"),
+            append(e("label", "form-row"), e("span", null, { textContent: "日付" }), dateInput),
+            append(e("label", "form-row"), e("span", null, { textContent: "メモ" }), noteInput)
+          );
+
+          append(body,
+            amount.el, hint,
+            e("div", "field-label", { textContent: "支払った人" }), payer,
+            e("div", "field-label", { textContent: "カテゴリ" }), grid,
+            e("div", "field-label", { textContent: "負担" }), split,
+            list,
+            editing && e("button", "danger-row", {
+              type: "button", textContent: "この支出を削除",
+              onclick: () => actionSheet({
+                message: "この支出を削除します。元に戻せません。", label: "削除",
+                onConfirm: () => { api.close(); set(s => ({ txns: s.txns.filter(x => x.id !== txn.id) })); }
+              })
+            })
+          );
+          amount.sync();
+          if (!editing) setTimeout(() => amount.input.focus({ preventScroll: true }), 0);
         }
-      }
-      append(root, histCard);
+      });
+      return sheet;
     }
 
-    /* ═══ Stats ═══ */
-    function renderStats(root) {
-      const { txns, month } = st;
-
-      /* Bar chart — last 6 months */
-      append(root, e("div", "section-title", { textContent: "月別推移（直近6ヶ月）" }));
-      const months = lastNMonths(month, 6);
-      const totals = months.map(m => txns.filter(t => toMonth(t.date) === m).reduce((s, t) => s + t.amount, 0));
-      const maxTotal = Math.max(...totals, 1);
-
-      const chartCard = e("div", "card");
-      const chartWrap = e("div", "chart-wrap");
-      const chart = e("div", "chart");
-      months.forEach((m, i) => {
-        const col = e("div", "chart-col");
-        const amtLabel = e("div", "chart-amt", { textContent: totals[i] > 0 ? "¥" + (totals[i] >= 10000 ? (totals[i] / 10000).toFixed(1) + "万" : totals[i].toLocaleString()) : "" });
-        const bar = e("div", "chart-bar" + (m === month ? " current" : ""));
-        bar.style.height = Math.max(totals[i] / maxTotal * 100, 2) + "%";
-        append(col, amtLabel, bar);
-        append(chart, col);
-      });
-      const labels = e("div", "chart-labels");
-      months.forEach(m => append(labels, e("span", (m === month ? "current" : ""), { textContent: monthShort(m) })));
-      append(chartWrap, chart);
-      append(chartCard, chartWrap, labels);
-      append(root, chartCard);
-
-      /* Category breakdown — current month */
-      append(root, e("div", "section-title", { textContent: "カテゴリ別（" + fmtMonth(month) + "）" }));
-      const monthTxns = txns.filter(t => toMonth(t.date) === month);
-      const total = monthTxns.reduce((s, t) => s + t.amount, 0);
-      const byCat = {};
-      CATEGORIES.forEach(c => byCat[c] = 0);
-      monthTxns.forEach(t => byCat[t.category] += t.amount);
-      const sorted = CATEGORIES.filter(c => byCat[c] > 0).sort((a, b) => byCat[b] - byCat[a]);
-
-      const catCard = e("div", "card");
-      if (sorted.length === 0) {
-        append(catCard, e("div", "empty", { textContent: "この月の記録はありません" }));
-      } else {
-        sorted.forEach(cat => {
-          const amt = byCat[cat];
-          const pct = total > 0 ? Math.round(amt / total * 100) : 0;
-          const row = e("div", "cat-row");
-          const barWrap = e("div", "cat-bar-wrap");
-          const bar = e("div", "cat-bar"); bar.style.backgroundColor = CAT_COLOR[cat]; bar.style.width = pct + "%";
-          append(barWrap, bar);
-          append(row,
-            e("div", "cat-color", { style: { backgroundColor: CAT_COLOR[cat] } }),
-            e("div", "cat-name", { textContent: cat }),
-            barWrap,
-            e("div", "cat-amount", { textContent: fmt(amt) }),
-            e("div", "cat-pct", { textContent: pct + "%" })
+    /* ═══ 目標額の設定 ═══ */
+    function openGoalSheet() {
+      const month = st.month;
+      const current = st.goals[month];
+      const previous = Object.keys(st.goals).filter(m => m < month && st.goals[m] > 0).sort().pop();
+      let value = current || (previous ? st.goals[previous] : 0);
+      openSheet({
+        title: monthNum(month) + "月の目標",
+        confirmLabel: "保存",
+        onConfirm: close => { close(); set(s => ({ goals: Object.assign({}, s.goals, { [month]: value }) })); },
+        build: (body, api) => {
+          const amount = amountField(value, v => { value = v; api.setValid(v > 0); });
+          const chips = append(e("div", "chips"), [30000, 50000, 80000, 100000].map(v =>
+            e("button", "chip", { type: "button", textContent: fmt(v), onclick: () => amount.set(v) })));
+          append(body, amount.el,
+            e("div", "amount-hint", { textContent: current ? "" : previous ? "前回の目標額を入れてあります" : "1ヶ月に使う金額の上限" }),
+            chips,
+            current && e("button", "danger-row", {
+              type: "button", textContent: "目標を削除",
+              onclick: () => actionSheet({
+                message: fmtMonth(month) + "の目標を削除します。", label: "削除",
+                onConfirm: () => { api.close(); set(s => { const g = Object.assign({}, s.goals); delete g[month]; return { goals: g }; }); }
+              })
+            })
           );
-          append(catCard, row);
+          amount.sync();
+          if (!current) setTimeout(() => amount.input.focus({ preventScroll: true }), 0);
+        }
+      });
+    }
+
+    /* ═══ 共通の部品 ═══ */
+    function emptyState(iconName, title, text) {
+      return append(e("div", "empty"), icon(iconName, 34, 1.6), e("b", null, { textContent: title }), text ? txt(text) : null);
+    }
+    function txt(s) { return document.createTextNode(s); }
+    function sectionHead(title, note) {
+      return append(e("div", "section-head"), e("h2", null, { textContent: title }), note ? e("span", null, { textContent: note }) : null);
+    }
+    function catIcon(cat) {
+      return append(e("span", "cat-ico", { style: { background: cat.color } }), icon(cat.icon, 20));
+    }
+    function catRow(cat, amount, pct) {
+      return append(e("div", "row"),
+        catIcon(cat),
+        append(e("div", "row-main"), e("div", "row-title", { textContent: cat.label })),
+        append(e("div", "row-right"),
+          e("div", "row-amount", { textContent: fmt(amount) }),
+          pct != null ? e("div", "row-pct", { textContent: pct + "%" }) : null)
+      );
+    }
+
+    /* ═══ ホーム ═══ */
+    function renderHome(root) {
+      const txns = txnsOf(st.month);
+      const settlement = calcSettlement(txns);
+      const total = sum(txns);
+      const paid = { "自分": 0, "彼女": 0 };
+      txns.forEach(t => { if (t.paidBy in paid) paid[t.paidBy] += t.amount; });
+
+      /* 精算 */
+      const hero = e("div", "card hero");
+      append(hero, e("div", "caption", { textContent: st.month === curMonth() ? "今月の精算" : monthNum(st.month) + "月の精算" }));
+      if (settlement) {
+        append(hero,
+          e("div", "hero-amount", { textContent: fmt(settlement.amount) }),
+          append(e("div", "flow"),
+            append(e("span", "who"), dot(MC[settlement.from]), txt(settlement.from)),
+            icon("arrow", 18),
+            append(e("span", "who"), dot(MC[settlement.to]), txt(settlement.to)),
+            txt("に支払う"))
+        );
+      } else {
+        append(hero, append(e("div", "hero-clear"),
+          append(e("span", "badge"), icon("check", 24, 2.6)),
+          append(e("div"),
+            e("b", null, { textContent: "精算なし" }),
+            e("small", null, { textContent: txns.length ? "貸し借りはありません" : "まだ記録がありません" }))
+        ));
+      }
+      if (total > 0) {
+        append(hero,
+          e("div", "hr"),
+          append(e("div", "paid-head"), txt("支払いの合計"), e("b", null, { textContent: fmt(total) })),
+          append(e("div", "splitbar", { role: "img", ariaLabel: "自分 " + fmt(paid["自分"]) + "、彼女 " + fmt(paid["彼女"]) }),
+            MEMBERS.filter(m => paid[m] > 0).map(m => e("i", null, { style: { flex: paid[m], background: MC[m] } }))),
+          append(e("div", "legend"), MEMBERS.map(m =>
+            append(e("span"), dot(MC[m]), txt(m), e("b", null, { textContent: fmt(paid[m]) }))))
+        );
+      }
+      append(root, hero);
+
+      /* 履歴（日付ごと） */
+      append(root, sectionHead("履歴", txns.length ? txns.length + "件" : ""));
+      if (!txns.length) {
+        append(root, append(e("div", "card"), emptyState("list", "記録がありません", "右下の ＋ から支出を追加できます")));
+        return;
+      }
+      const days = new Map();
+      [...txns].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id).forEach(t => {
+        if (!days.has(t.date)) days.set(t.date, []);
+        days.get(t.date).push(t);
+      });
+      days.forEach((items, date) => {
+        append(root, append(e("div", "group-head"),
+          e("span", null, { textContent: dayLabel(date) }),
+          e("span", "num", { textContent: fmt(sum(items)) })));
+        append(root, append(e("div", "card"), items.map(txnRow)));
+      });
+    }
+
+    function txnRow(t) {
+      const cat = catOf(t.category);
+      const sp = splitOf(t.split);
+      const open = () => openExpenseSheet(t);
+      const row = e("div", "row", { role: "button", tabIndex: 0, onclick: open, onkeydown: ev => { if (ev.target === row && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); open(); } } });
+      const pill = e("button", "split-pill", {
+        ariaLabel: "負担: " + sp.pill + "（タップで切り替え）",
+        onclick: ev => {
+          ev.stopPropagation();
+          const i = SPLITS.indexOf(sp);
+          set(s => ({ txns: s.txns.map(x => x.id !== t.id ? x : Object.assign({}, x, { split: SPLITS[(i + 1) % SPLITS.length].key })) }));
+        }
+      });
+      append(pill, sp.color ? dot(sp.color) : null, txt(sp.pill));
+      return append(row,
+        catIcon(cat),
+        append(e("div", "row-main"),
+          e("div", "row-title", { textContent: t.note || cat.label }),
+          append(e("div", "row-sub"), dot(MC[t.paidBy] || "var(--c-gray)"), txt(t.paidBy + "が支払い" + (t.note ? " · " + cat.label : "")))),
+        append(e("div", "row-right"), e("div", "row-amount", { textContent: fmt(t.amount) }), pill)
+      );
+    }
+
+    /* ═══ 分析 ═══ */
+    function renderStats(root) {
+      const months = lastNMonths(st.month, 6);
+      const totals = months.map(m => sum(txnsOf(m)));
+      const max = Math.max(...totals, 1);
+      const sel = months.includes(st.chartSel) ? st.chartSel : st.month;
+      const filled = totals.filter(v => v > 0);
+      const avg = filled.length >= 2 ? sum(filled.map(amount => ({ amount }))) / filled.length : 0;
+
+      append(root, sectionHead("月別の支出", "直近6ヶ月"));
+      const card = e("div", "card chart-card");
+      append(card,
+        e("div", "caption", { textContent: fmtMonth(sel) }),
+        e("div", "big", { textContent: fmt(totals[months.indexOf(sel)]) }),
+        e("div", "sub", { textContent: avg ? "記録のある月の平均 " + fmt(avg) : "棒をタップすると月ごとの金額を表示" })
+      );
+      const chart = e("div", "chart");
+      const cols = append(e("div", "chart-cols"), months.map((m, i) => {
+        const col = e("button", "chart-col" + (m === sel ? " on" : "") + (totals[i] ? "" : " zero"), {
+          ariaLabel: fmtMonth(m) + " " + fmt(totals[i]), title: fmtMonth(m) + " " + fmt(totals[i]),
+          onclick: () => set({ chartSel: m })
         });
+        return append(col, e("div", "chart-bar", { style: { height: totals[i] ? Math.max(totals[i] / max * 100, 2.5) + "%" : "3px" } }));
+      }));
+      append(chart, cols);
+      if (avg) append(chart, append(e("div", "avg-line", { style: { bottom: avg / max * 100 + "%" } }), e("span", null, { textContent: "平均" })));
+      append(card, chart, append(e("div", "chart-x"), months.map(m => e("span", m === sel ? "on" : "", { textContent: monthNum(m) + "月" }))));
+      append(root, card);
+
+      /* カテゴリ別（表示中の月） */
+      const txns = txnsOf(st.month);
+      const total = sum(txns);
+      const cats = byCategory(txns);
+      append(root, sectionHead("カテゴリ別", fmtMonth(st.month)));
+      const catCard = e("div", "card");
+      if (!cats.length) {
+        append(catCard, emptyState("stats", "記録がありません", "この月の支出を追加すると内訳が表示されます"));
+      } else {
+        append(catCard,
+          append(e("div", "stack", { role: "img", ariaLabel: "カテゴリ別の割合" }),
+            cats.map(({ cat, amount }) => e("i", null, { title: cat.label + " " + fmt(amount), style: { flex: amount, background: cat.color } }))),
+          cats.map(({ cat, amount }) => catRow(cat, amount, Math.round(amount / total * 100)))
+        );
       }
       append(root, catCard);
     }
 
-    /* ═══ Goal ═══ */
+    /* ═══ 目標 ═══ */
     function renderGoal(root) {
-      const { txns, month, goals, editingGoal } = st;
-      const monthTxns = txns.filter(t => toMonth(t.date) === month);
-      const total = monthTxns.reduce((s, t) => s + t.amount, 0);
-      const goal = goals[month];
+      const month = st.month;
+      const txns = txnsOf(month);
+      const total = sum(txns);
+      const goal = st.goals[month];
 
-      append(root, e("div", "section-title", { textContent: "今月の支出目標" }));
-      const card = e("div", "card");
-      const body = e("div", "goal-body");
-
-      if (goal && !editingGoal) {
-        const pct = Math.min(Math.round(total / goal * 100), 999);
-        const over = total > goal;
-
-        const row1 = e("div", "goal-row");
-        append(row1,
-          e("span", "goal-label", { textContent: "目標額" }),
-          e("span", "goal-amount", { textContent: fmt(goal) })
-        );
-        const row2 = e("div", "goal-row");
-        append(row2,
-          e("span", "goal-label", { textContent: "使用額" }),
-          e("span", "goal-amount", { textContent: fmt(total), style: over ? { color: "#ef4444" } : {} })
-        );
-        const barWrap = e("div", "goal-bar-wrap");
-        const bar = e("div", "goal-bar" + (over ? " over" : ""));
-        bar.style.width = Math.min(pct, 100) + "%";
-        append(barWrap, bar);
-
-        const status = e("div", "goal-status" + (over ? " over" : ""));
-        if (over) {
-          status.innerHTML = "目標を <b>" + fmt(total - goal) + "</b> 超過しています（" + pct + "%）";
-        } else {
-          status.innerHTML = "残り <b>" + fmt(goal - total) + "</b> 使えます（" + pct + "%消化）";
-        }
-
-        const editLink = e("button", "goal-set-link", { textContent: "目標を変更", onclick: () => set({ editingGoal: true }) });
-        append(body, row1, row2, barWrap, status, editLink);
+      append(root, sectionHead("支出の目標", fmtMonth(month)));
+      const card = e("div", "card goal-card");
+      if (!goal) {
+        append(card,
+          emptyState("target", "目標が未設定です", "月の上限を決めて使いすぎを防ぎます"),
+          e("button", "btn primary", { textContent: "目標を設定", onclick: openGoalSheet }));
+        card.style.paddingTop = "0";
       } else {
-        const label = e("div", "goal-label", { textContent: goal ? "新しい目標額を入力" : "今月の目標額を設定しましょう", style: { marginBottom: "10px" } });
-        const editRow = e("div", "goal-edit-row");
-        const input = e("input", "goal-input", { type: "number", inputMode: "numeric", placeholder: "例: 50000" });
-        if (goal) input.value = goal;
-        const saveBtn = e("button", "goal-save", {
-          textContent: "保存", onclick: () => {
-            const v = Number(input.value);
-            if (!v || isNaN(v) || v <= 0) return;
-            set(s => ({ goals: Object.assign({}, s.goals, { [month]: v }), editingGoal: false }));
-          }
-        });
-        append(editRow, input, saveBtn);
-        append(body, label, editRow);
-        if (goal) append(body, e("button", "goal-set-link", { textContent: "キャンセル", onclick: () => set({ editingGoal: false }), style: { marginTop: "10px" } }));
-      }
+        const over = total > goal;
+        const pct = Math.round(total / goal * 100);
+        const R = 92, C = 2 * Math.PI * R;
+        const ring = e("div", "ring" + (over ? " over" : ""), { role: "img", ariaLabel: "目標の" + pct + "%を使用" });
+        ring.innerHTML = '<svg width="208" height="208" viewBox="0 0 208 208" fill="none" stroke-width="16" stroke-linecap="round">' +
+          '<circle class="ring-track" cx="104" cy="104" r="' + R + '"/>' +
+          '<circle class="ring-value" cx="104" cy="104" r="' + R + '" stroke-dasharray="' + C + '" stroke-dashoffset="' + C * (1 - Math.min(total / goal, 1)) + '"/></svg>';
+        if (total <= 0) ring.querySelector(".ring-value").remove();
+        const state = e("div", "caption state");
+        append(state, over ? icon("alert", 15, 2.2) : null, txt(over ? "超過" : "残り"));
+        append(ring, append(e("div", "ring-center"),
+          state,
+          e("div", "big", { textContent: fmt(Math.abs(goal - total)) }),
+          e("div", "sub", { textContent: pct + "% 使用" })));
 
-      append(card, body);
+        append(card, ring,
+          append(e("div", "duo"),
+            append(e("div"), e("div", "caption", { textContent: "目標額" }), e("b", null, { textContent: fmt(goal) })),
+            append(e("div"), e("div", "caption", { textContent: "使った金額" }), e("b", null, { textContent: fmt(total) }))));
+
+        if (month === curMonth() && !over) {
+          const now = new Date();
+          const left = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate() - now.getDate() + 1;
+          append(card, append(e("div", "hint"),
+            txt("残り" + left + "日 · 1日あたり "), e("b", null, { textContent: fmt(Math.floor((goal - total) / left)) }), txt(" まで")));
+        }
+        append(card, e("button", "btn tinted", { textContent: "目標を変更", onclick: openGoalSheet }));
+      }
       append(root, card);
 
-      /* カテゴリ別の支出上位も参考表示 */
-      const byCat = {};
-      CATEGORIES.forEach(c => byCat[c] = 0);
-      monthTxns.forEach(t => byCat[t.category] += t.amount);
-      const top = CATEGORIES.filter(c => byCat[c] > 0).sort((a, b) => byCat[b] - byCat[a]).slice(0, 3);
-      if (top.length > 0) {
-        append(root, e("div", "section-title", { textContent: "支出が多いカテゴリ" }));
-        const topCard = e("div", "card");
-        top.forEach(cat => {
-          const row = e("div", "cat-row");
-          append(row,
-            e("div", "cat-color", { style: { backgroundColor: CAT_COLOR[cat] } }),
-            e("div", "cat-name", { textContent: cat }),
-            e("div", "cat-amount", { textContent: fmt(byCat[cat]) })
-          );
-          append(topCard, row);
-        });
-        append(root, topCard);
+      const top = byCategory(txns).slice(0, 3);
+      if (top.length) {
+        append(root, sectionHead("支出が多いカテゴリ"));
+        append(root, append(e("div", "card"), top.map(({ cat, amount }) => catRow(cat, amount, Math.round(amount / total * 100)))));
       }
     }
 
     /* ═══ Render ═══ */
+    const TABS = [["home", "home", "ホーム"], ["stats", "stats", "分析"], ["goal", "target", "目標"]];
+
     function render() {
       const { month, tab } = st;
-      const monthTxns = st.txns.filter(t => toMonth(t.date) === month);
-      const root = e("div", "app");
 
-      /* Header */
-      const header = e("div", "header");
-      const headerTop = e("div", "header-top");
-      const logo = e("div", "logo");
-      logo.innerHTML = LOGO;
-      append(logo, e("span", "logo-text", { textContent: "Seisan" }));
-      append(headerTop, logo);
-      if (tab === "home") {
-        const addBtn = e("button", "btn-add", {
-          onclick: () => { formDraft = { amount: "", note: "", date: today() }; set({ showForm: !st.showForm, editId: null, editForm: null, form: blank() }); }
-        });
-        append(addBtn, svgEl(st.showForm ? "close" : "plus"), txt(st.showForm ? "閉じる" : "追加"));
-        append(headerTop, addBtn);
-      }
-      const monthNav = append(e("div", "month-nav"),
-        (() => { const b = e("button", "", { onclick: () => shiftMonth(-1) }); b.innerHTML = ICONS.chevLeft; return b; })(),
-        e("span", "month-label", { textContent: fmtMonth(month) }),
-        (() => { const b = e("button", "", { onclick: () => shiftMonth(1) }); b.innerHTML = ICONS.chevRight; return b; })()
+      const nav = $("nav");
+      nav.replaceChildren(
+        append(e("div"),
+          e("div", "nav-year", { textContent: month.split("-")[0] + "年" }),
+          e("h1", "nav-month", { textContent: monthNum(month) + "月" })),
+        append(e("div", "nav-actions"),
+          month !== curMonth() ? e("button", "pill-btn", { textContent: "今月", onclick: () => setMonth(curMonth()) }) : null,
+          append(e("div", "stepper"),
+            append(e("button", null, { ariaLabel: "前の月", onclick: () => setMonth(addMonths(st.month, -1)) }), icon("chevLeft", 20, 2.4)),
+            append(e("button", null, { ariaLabel: "次の月", onclick: () => setMonth(addMonths(st.month, 1)) }), icon("chevRight", 20, 2.4))))
       );
-      append(header, headerTop, monthNav);
-      append(root, header);
 
-      if (tab === "home") renderHome(root, monthTxns);
+      const main = $("main");
+      const root = document.createDocumentFragment();
+      if (tab === "home") renderHome(root);
       else if (tab === "stats") renderStats(root);
       else renderGoal(root);
+      main.replaceChildren(root);
 
-      /* Tab bar */
-      const tabbar = e("div", "tabbar");
-      [["home", "home", "ホーム"], ["stats", "stats", "明細"], ["goal", "target", "目標"]].forEach(([key, ic, label]) => {
-        const btn = e("button", "tab-btn" + (tab === key ? " active" : ""), { onclick: () => set({ tab: key }) });
-        const icon = e("span", "tab-icon"); icon.innerHTML = ICONS[ic];
-        append(btn, icon, e("span", null, { textContent: label }));
-        append(tabbar, btn);
-      });
-      append(root, tabbar);
-
-      document.getElementById("app").replaceWith(root);
-      root.id = "app";
+      $("dock").replaceChildren(
+        append(e("div", "tabs glass", { role: "tablist" }), TABS.map(([key, ic, label]) =>
+          append(e("button", "tab" + (tab === key ? " on" : ""), {
+            role: "tab", ariaSelected: String(tab === key),
+            onclick: () => { if (st.tab !== key) { set({ tab: key, chartSel: null }); window.scrollTo(0, 0); } }
+          }), icon(ic, 24, tab === key ? 2.3 : 2), e("span", null, { textContent: label })))),
+        append(e("button", "fab", { ariaLabel: "支出を追加", onclick: () => openExpenseSheet() }), icon("plus", 28, 2.4))
+      );
     }
 
+    window.addEventListener("scroll", () => $("nav").classList.toggle("scrolled", window.scrollY > 4), { passive: true });
     render();
   </script>
 </body>
